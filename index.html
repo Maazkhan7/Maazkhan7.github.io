@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network with Maaz Khan</title>
+<meta name="claude:search" content="A dark, animated portfolio website for a network and NOC engineer. A photo sits inside a rotating 3D globe of network nodes with moving packets, followed by animated key figures, service cards, a career timeline, a searchable lab explorer with 100+ Cisco lab cards, a monthly lab chart, glowing skill bars, a code terminal, certification cards and a contact card. Navy and black with cyan and blue glow. Also called a personal website, CV site or developer portfolio.">
+<meta name="description" content="Maaz Khan, CCNA-certified Network and NOC Engineer. 200+ hands-on Cisco labs and 24/7 NOC experience. Open to roles in Saudi Arabia and Pakistan.">
+<meta property="og:title" content="Network with Maaz Khan">
+<meta property="og:description" content="CCNA certified Network and NOC Engineer. 200+ hands-on Cisco labs.">
+<meta name="theme-color" content="#050a16">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050a16;--ink:#e8f0ff;--mute:#9aa9c8;--line:rgba(140,180,255,.15);--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);
+  --cyan:#22d3ee;--blue:#3b82f6;--grad:linear-gradient(100deg,#22d3ee,#3b82f6)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(760px 520px at 88% -8%,rgba(59,130,246,.24),transparent 70%),
+  radial-gradient(620px 520px at -12% 34%,rgba(34,211,238,.11),transparent 70%),
+  linear-gradient(rgba(140,180,255,.045) 1px,transparent 1px) 0 0/52px 52px,
+  linear-gradient(90deg,rgba(140,180,255,.045) 1px,transparent 1px) 0 0/52px 52px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;margin:0;line-height:1.1}
+p{margin:0 0 14px}
+.band{padding-block:clamp(56px,8vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eye{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-weight:600;font-size:15px;margin-bottom:12px}
+.eye::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h2{font-size:clamp(30px,3.8vw,46px);font-weight:700;letter-spacing:-.01em}
+.head{max-width:740px;margin-bottom:40px}
+.head p{color:var(--mute);font-size:17.5px;margin-top:14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:20px;padding:24px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:rgba(34,211,238,.45);box-shadow:0 0 0 1px rgba(34,211,238,.12),0 22px 60px -24px rgba(34,211,238,.45)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 15.5px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.pri{background:var(--grad);color:#03101f;border:0;box-shadow:0 12px 34px -10px rgba(34,211,238,.7)}
+.btn.pri:hover{box-shadow:0 16px 44px -10px rgba(34,211,238,.9)}
+.icon{width:48px;height:48px;padding:0;flex:none}
+.icon svg{width:20px;height:20px;fill:currentColor}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(5,10,22,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-block:12px}
+.nav .wrap{display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 17px Sora,Inter,sans-serif;flex:none}
+.brand b{font-weight:800}
+.logo{width:38px;height:38px;flex:none;filter:drop-shadow(0 0 10px rgba(34,211,238,.35))}
+.links{display:flex;align-items:center;gap:26px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:10px 0;transition:color .2s}
+.links a:hover{color:var(--ink)}
+.links .btn{color:#03101f;min-height:42px;padding:0 18px}
+#menu{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+#menu svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+@media(max-width:899px){
+  #menu{display:grid;place-items:center}
+  .links{display:none;position:absolute;left:16px;right:16px;top:calc(100% + 8px);flex-direction:column;align-items:stretch;gap:4px;padding:12px;border-radius:18px;background:#08122a;border:1px solid var(--line);box-shadow:0 30px 60px -20px #000}
+  .nav.open .links{display:flex}
+  .links a{padding:12px 14px;border-radius:10px}
+  .links a:hover{background:var(--card2)}
+  .brand{font-size:15.5px}
+}
+
+/* hero */
+.hero{display:grid;gap:44px;align-items:center;min-height:calc(100svh - 74px);padding-block:clamp(32px,5vw,64px)}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+@media(max-width:959px){.globe-col{order:-1}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.07);font-size:14.5px;font-weight:500;margin-bottom:22px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(34,211,238,.7);animation:ping 2s infinite;flex:none}
+h1{font-size:clamp(42px,5.4vw,66px);font-weight:800;letter-spacing:-.02em;line-height:1.04}
+.typed-line{font:600 clamp(20px,2.3vw,27px)/1.3 Sora,Inter,sans-serif;color:var(--mute);margin:16px 0 20px;min-height:1.3em}
+#typed{color:var(--ink)}
+#typed::after{content:"";display:inline-block;width:3px;height:1.05em;margin-left:5px;vertical-align:-.15em;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1s steps(1) infinite}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.globe{position:relative;width:min(100%,560px);aspect-ratio:1;margin-inline:auto;touch-action:pan-y}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+#gb{z-index:0}#gf{z-index:3;pointer-events:none}
+.halo{position:absolute;inset:14%;border-radius:50%;z-index:0;background:radial-gradient(circle,rgba(59,130,246,.35),rgba(34,211,238,.08) 55%,transparent 70%)}
+.photo{position:absolute;inset:21%;z-index:2;border-radius:50%;overflow:hidden;background:#0b1f3f;box-shadow:0 0 0 2px rgba(34,211,238,.6),0 0 50px rgba(34,211,238,.35),0 0 140px rgba(59,130,246,.4)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.ring{position:absolute;inset:17.5%;z-index:1;border-radius:50%;border:1.5px dashed rgba(34,211,238,.4);animation:spin 50s linear infinite}
+.badge{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:14px;background:rgba(8,18,42,.86);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 14px 34px -12px rgba(0,0,0,.8);animation:float 7s ease-in-out infinite}
+.badge b{font-family:Sora,Inter,sans-serif}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none}
+.b1{top:7%;left:0}.b2{top:44%;right:-3%;animation-delay:-2.3s}.b3{bottom:7%;left:5%;animation-delay:-4.6s}
+@media(max-width:560px){.badge{font-size:13px;padding:8px 11px}.b2{right:0}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.stat b{display:block;font:800 clamp(40px,4.2vw,54px)/1 Sora,Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--mute);margin-top:10px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(59,130,246,.12));border:1px solid rgba(34,211,238,.35);box-shadow:0 0 24px -6px rgba(34,211,238,.5)}
+.ic svg{width:26px;height:26px;fill:none;stroke:var(--cyan);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:20px;margin-bottom:10px}
+.svc p{color:var(--mute);margin:0}
+
+/* timeline */
+.tl{position:relative;padding-left:40px;max-width:900px}
+.tl::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--cyan),var(--blue) 70%,transparent)}
+.ti{position:relative;margin-bottom:18px}
+.ti::before{content:"";position:absolute;left:-36px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.ti.now::before{background:var(--cyan);animation:ping 2s infinite}
+.when{color:var(--cyan);font-weight:600;font-size:14.5px;margin-bottom:6px}
+.ti h3{font-size:21px}
+.org{color:var(--mute);margin:6px 0 0}
+.mini{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.mini span{padding:7px 13px;border-radius:999px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);font-size:14px}
+.mini b{color:var(--cyan);font-family:Sora,Inter,sans-serif}
+.ti ul{margin:12px 0 0;padding-left:1.1em;color:var(--mute)}
+.ti li{margin:6px 0}
+.ti li::marker{color:var(--cyan)}
+
+/* labs */
+.chartcard{margin-bottom:28px}
+.chartcard h3{font-size:20px}
+.chartcard .sub{color:var(--mute);font-size:15px;margin:4px 0 0}
+.chart{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:clamp(6px,1.4vw,16px);height:250px;margin-top:20px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%}
+.col .v{font:700 14px Sora,Inter,sans-serif}
+.col .bar{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.col .bar i{display:block;width:100%;max-width:52px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,rgba(59,130,246,.9),rgba(59,130,246,.18))}
+.col.hi .bar i{background:linear-gradient(180deg,var(--cyan),rgba(34,211,238,.2));box-shadow:0 0 26px -4px rgba(34,211,238,.7)}
+.col .m{color:var(--mute);font-size:13px}
+.col em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:600;white-space:nowrap;padding:3px 9px;border-radius:999px;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.5);color:var(--cyan)}
+.tools{display:grid;gap:14px;margin-bottom:18px}
+.search{position:relative}
+.search svg{position:absolute;left:18px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.search input{width:100%;min-height:54px;padding:0 120px 0 50px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.search input::placeholder{color:#7584a6}
+.search input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.12);outline:none}
+.search .btn{position:absolute;right:5px;top:5px;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14.5px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.chip span{color:var(--mute);margin-left:6px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--cyan)}
+.chip[aria-pressed=true]{background:var(--grad);color:#03101f;border-color:transparent;font-weight:600}
+.chip[aria-pressed=true] span{color:#03101f}
+#shown{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+.lab{display:flex;flex-direction:column;gap:10px;height:100%;padding:22px;text-decoration:none}
+.lab .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:13px;font-weight:600;color:var(--cyan);padding:4px 10px;border-radius:999px;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.28);white-space:nowrap}
+.lab time{color:var(--mute);font-size:13.5px;white-space:nowrap}
+.lab h3{font:600 17px/1.35 Sora,Inter,sans-serif}
+.lab p{color:var(--mute);font-size:14.5px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lab .go{margin-top:auto;padding-top:6px;color:var(--cyan);font-weight:600;font-size:14.5px}
+.lab:hover .go{text-decoration:underline}
+.none{grid-column:1/-1;color:var(--mute);padding:24px;text-align:center}
+.morewrap{text-align:center;margin-top:26px}
+
+/* skills */
+.skills{display:grid;gap:16px}
+@media(min-width:900px){.skills{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.skills h3{font-size:20px;margin-bottom:6px}
+.skills .sub{color:var(--mute);font-size:15px;margin-bottom:12px}
+@media(min-width:700px){#sklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;width:100%;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.sk b{font-weight:500}
+.sk .n{font:700 14px Sora,Inter,sans-serif;color:var(--cyan)}
+.sk .track{grid-column:1/-1;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.sk .track i{display:block;height:100%;border-radius:99px;background:var(--grad);box-shadow:0 0 14px rgba(34,211,238,.6);transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+.sk:hover b{color:var(--cyan)}
+.toolset{display:flex;flex-wrap:wrap;gap:10px}
+.toolset span{padding:10px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px}
+.toolset span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);vertical-align:2px}
+.langs{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* automation */
+.auto{display:grid;gap:28px;align-items:start}
+@media(min-width:960px){.auto{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.auto p{color:var(--mute);font-size:17px}
+.term{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#060d1d;box-shadow:0 30px 80px -30px rgba(34,211,238,.35)}
+.term .bar{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.term .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.term .bar span{margin-left:8px;flex:1}
+.term .btn{min-height:38px;padding:0 14px;font-size:14px}
+pre{margin:0;padding:20px;font:14px/1.7 "JetBrains Mono",ui-monospace,Consolas,monospace;color:#cfe0ff}
+pre .c{color:#6f81a8}pre .s{color:#67e8f9}pre .f{color:#93c5fd}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:30px;list-style:none;padding:0;position:relative}
+.path li{position:relative;padding-top:30px;font-weight:600;font-size:15px}
+.path li::before{content:"";position:absolute;top:4px;left:0;width:18px;height:18px;border-radius:50%;border:2px solid var(--cyan);background:var(--bg)}
+.path li::after{content:"";position:absolute;top:12px;left:24px;right:6px;height:2px;background:rgba(140,180,255,.25)}
+.path li:last-child::after{display:none}
+.path li.done::before{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.path li.done::after{background:var(--cyan)}
+.path li.now::before{background:var(--cyan);animation:ping 2s infinite}
+.path small{display:block;color:var(--mute);font-weight:500;font-size:13.5px}
+@media(max-width:560px){.path{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.path li:nth-child(2)::after{display:none}}
+
+/* certifications */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.feat{grid-column:1/-1;display:grid;gap:10px 32px;align-items:center;background:radial-gradient(circle at 0% 0%,rgba(34,211,238,.18),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-color:rgba(34,211,238,.35)}
+@media(min-width:760px){.feat{grid-template-columns:auto minmax(0,1fr) auto}}
+.feat .big{font:800 clamp(56px,8vw,96px)/.9 Sora,Inter,sans-serif;letter-spacing:-.03em}
+.feat h3{font-size:22px}
+.feat p{color:var(--mute);margin:6px 0 0}
+.ok{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.45);color:var(--cyan);font-weight:600;white-space:nowrap}
+.ok svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cert h3{font-size:18px;margin:8px 0 8px}
+.cert p{color:var(--mute);margin:0;font-size:15px}
+.cert .when{margin:0}
+.cert .prog{color:#03101f;background:var(--grad);display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.edu{margin-top:40px}
+.edu h3.t{font-size:22px;margin-bottom:16px}
+
+/* contact */
+.cta-card{text-align:center;padding:clamp(36px,6vw,80px) clamp(20px,5vw,64px);border-radius:30px;background:radial-gradient(circle at 50% -10%,rgba(34,211,238,.3),transparent 60%),linear-gradient(180deg,rgba(59,130,246,.14),rgba(255,255,255,.02));border:1px solid rgba(34,211,238,.32);box-shadow:0 40px 120px -40px rgba(34,211,238,.45)}
+.cta-card h2{max-width:20ch;margin-inline:auto}
+.cta-card p{color:var(--mute);font-size:17.5px;margin:16px auto 0;max-width:52ch}
+.mail{display:inline-block;font:800 clamp(24px,4.4vw,48px)/1.15 Sora,Inter,sans-serif;margin:26px 0 24px;text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{text-decoration:underline;text-decoration-color:var(--cyan)}
+.cta-card .cta{justify-content:center;margin-top:0}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+footer .brand{font-size:15px;color:var(--ink)}
+footer .logo{width:30px;height:30px}
+
+/* motion */
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,211,238,.7)}70%{box-shadow:0 0 0 12px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes grow{from{scale:0 1}to{scale:1 1}}
+@keyframes rise{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 32%}}}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#typed::after{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    <g id="logo">
+      <rect width="32" height="32" rx="7" fill="url(#lgr)"/>
+      <path d="M8 24V8l8 9 8-9v16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#fff"><circle cx="8" cy="24" r="2.7"/><circle cx="8" cy="8" r="2.7"/><circle cx="24" cy="8" r="2.7"/><circle cx="24" cy="24" r="2.7"/></g>
+      <circle cx="16" cy="17" r="3.3" fill="#050a16" stroke="#fff" stroke-width="1.8"/>
+    </g>
+    <path id="i-gh" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    <path id="i-in" d="M0 1.15C0 .51.53 0 1.18 0h13.64C15.47 0 16 .51 16 1.15v13.7c0 .64-.53 1.15-1.18 1.15H1.18C.53 16 0 15.49 0 14.85zm4.94 12.25V6.17h-2.4v7.23zm-1.2-8.21c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.4 3.23 2.4 3.93c0 .7.52 1.25 1.33 1.25zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.85.7-2.17 1.19V6.17h-2.4c.03.68 0 7.23 0 7.23z"/>
+    <path id="i-mail" d="M1.5 3h13A1.5 1.5 0 0 1 16 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5v-7A1.5 1.5 0 0 1 1.5 3zm.3 1.5L8 8.6l6.2-4.1H1.8zM14.5 5.9 8.4 9.9a.7.7 0 0 1-.8 0L1.5 5.9v5.6h13z"/>
+  </defs>
+</svg>
+
+<header class="nav band" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Network with Maaz Khan, back to top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg><span>Network with <b>Maaz Khan</b></span></a>
+    <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="#about">About</a><a href="#journey">Journey</a><a href="#labs">Labs</a><a href="#skills">Skills</a><a href="#certs">Certifications</a>
+      <a class="btn pri" href="#contact">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band" style="padding-block:0">
+  <div class="wrap hero">
+    <div>
+      <div class="pill"><i></i>Available for work · Saudi Arabia and Pakistan · ready to relocate</div>
+      <h1>Hi, I'm <span class="grad">Maaz Khan</span></h1>
+      <p class="typed-line">I'm a <span id="typed">Network Engineer</span></p>
+      <p class="lead">I keep enterprise networks running, and I learn by building them: routing, switching, security and 24/7 monitoring, practised in real operations and in a new Cisco lab almost every day.</p>
+      <div class="cta">
+        <a class="btn pri" href="#labs">Explore my labs</a>
+        <a class="btn" href="#contact">Contact me</a>
+        <a class="btn icon" href="https://www.linkedin.com/in/maazkhanms/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16"><use href="#i-in"/></svg></a>
+        <a class="btn icon" href="https://github.com/Maazkhan7" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16"><use href="#i-gh"/></svg></a>
+      </div>
+    </div>
+    <div class="globe-col">
+      <div class="globe" id="globe">
+        <div class="halo"></div>
+        <canvas id="gb" aria-hidden="true"></canvas>
+        <div class="ring"></div>
+        <div class="photo"><img src="photo.jpg" alt="Maaz Khan" width="760" height="760"></div>
+        <canvas id="gf" aria-hidden="true"></canvas>
+        <div class="badge b1"><i></i><b>CCNA</b> 200-301</div>
+        <div class="badge b2"><i></i>OSPF · BGP · EIGRP</div>
+        <div class="badge b3"><i></i>24/7 NOC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-label="Key figures">
+  <div class="wrap stats rv">
+    <div class="card stat tilt"><b class="grad count" data-to="200" data-suffix="+">200+</b><span>hands-on labs posted on LinkedIn</span></div>
+    <div class="card stat tilt"><b class="grad count" data-to="101" id="ghcount">101</b><span>lab write-ups on GitHub</span></div>
+    <div class="card stat tilt"><b class="grad count" data-to="99.9" data-dec="1" data-suffix="%">99.9%</b><span>network uptime in a 24/7 NOC</span></div>
+    <div class="card stat tilt"><b class="grad count" data-to="9500" data-suffix="+">9,500+</b><span>LinkedIn followers</span></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eye">What I do</div>
+      <h2>Networks that stay up, <span class="grad">and the proof behind them</span></h2>
+      <p>I have worked in a 24/7 NOC and on a university campus network. Every topic below is something I have configured, broken and fixed, in production or in my own labs.</p>
+    </div>
+    <div class="svc rv">
+      <div class="card tilt">
+        <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="9" ry="3.2"/><path d="M3 8v7c0 1.8 4 3.2 9 3.2s9-1.4 9-3.2V8"/><path d="M7 7.6h4M13 8.4h4"/></svg></div>
+        <h3>Routing</h3>
+        <p>OSPF multi-area, stub and NSSA, EIGRP, BGP path control with route-maps, redistribution, IPv4 and IPv6.</p>
+      </div>
+      <div class="card tilt">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 12h.01M9 12h.01M12 12h.01M15 12h.01"/><path d="M7 4.5h10M15 3l2 1.5-2 1.5M17 19.5H7M9 18l-2 1.5L9 21"/></svg></div>
+        <h3>Switching</h3>
+        <p>VLANs, 802.1Q trunks, STP and PVST+, EtherChannel with LACP and PAgP, HSRP and VRRP gateway redundancy.</p>
+      </div>
+      <div class="card tilt">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 4.8 3.4 8.6 8 10 4.6-1.4 8-5.2 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+        <h3>Security</h3>
+        <p>ACLs, NAT and PAT, site-to-site IPsec VPN, Cisco ASA, port security, DHCP snooping and SSH hardening.</p>
+      </div>
+      <div class="card tilt">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 21h8M12 16.5V21"/><path d="m5.5 12.5 3-3 2.5 2 3.5-4.5 4 3"/></svg></div>
+        <h3>NOC and monitoring</h3>
+        <p>24/7 monitoring with PRTG, Wireshark, incident management, root cause analysis, SLA work and clear reports.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="journey" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eye">Journey</div>
+      <h2>From campus support <span class="grad">to 200 labs and counting</span></h2>
+    </div>
+    <div class="tl">
+      <article class="ti now rv">
+        <div class="card">
+          <div class="when">Now</div>
+          <h3>CCNP Enterprise and network automation</h3>
+          <p class="org">Working through ENCOR and ENARSI topics, and automating labs with Python and Netmiko.</p>
+        </div>
+      </article>
+      <article class="ti rv">
+        <div class="card">
+          <div class="when">December 2026</div>
+          <h3>200 labs completed</h3>
+          <p class="org">Kept building after the CCNA, one lab almost every day, each shared on LinkedIn.</p>
+        </div>
+      </article>
+      <article class="ti rv">
+        <div class="card">
+          <div class="when">June 2026</div>
+          <h3>Passed the CCNA (200-301)</h3>
+          <p class="org">After 110+ hands-on labs in Cisco Packet Tracer and GNS3.</p>
+        </div>
+      </article>
+      <article class="ti rv">
+        <div class="card">
+          <div class="when">Jun 2025 – Jan 2026</div>
+          <h3>NOC Engineer (Network Operations Center)</h3>
+          <p class="org">EZExpert · Islamabad, Pakistan</p>
+          <div class="mini"><span><b>50+</b> devices monitored 24/7</span><span><b>200+</b> Layer 2/3 incidents solved within SLA</span></div>
+          <ul>
+            <li>Monitored the network around the clock with PRTG.</li>
+            <li>Fixed routing failures, VLAN misconfigurations and link outages with bottom-up OSI troubleshooting.</li>
+            <li>Configured and maintained Cisco routers and switches; managed OSPF, EIGRP and VLAN deployments in a live production network.</li>
+            <li>Wrote incident reports and audit-ready documentation, and worked with field technicians on critical events.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="ti rv">
+        <div class="card">
+          <div class="when">Nov 2023 – Jun 2025</div>
+          <h3>Desktop Support Engineer</h3>
+          <p class="org">University of Malakand · Lower Dir, Pakistan</p>
+          <div class="mini"><span><b>200+</b> users on a multi-building campus network</span></div>
+          <ul>
+            <li>Diagnosed and resolved TCP/IP, VPN and LAN/WAN access failures.</li>
+            <li>Configured VLAN assignments, switch ports and DHCP scopes with the network team.</li>
+            <li>Administered Windows Server accounts and Group Policy; managed IT assets and support tickets.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="labs" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eye">Lab explorer</div>
+      <h2>Every lab, <span class="grad">documented and open</span></h2>
+      <p>Each GitHub write-up has the topology, IP table, full CLI configs and verification output. Search, filter and open any of them.</p>
+    </div>
+    <div class="card chartcard rv">
+      <h3>The lab pace doubled in November</h3>
+      <p class="sub">GitHub write-ups per month</p>
+      <div class="chart" id="chart"></div>
+    </div>
+    <div class="tools" id="explorer">
+      <form class="search" role="search" id="sform">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="q" style="position:absolute;left:-9999px">Search labs</label>
+        <input id="q" type="search" placeholder="Search, e.g. OSPF or NAT" autocomplete="off">
+        <button class="btn" type="button" id="clear">Clear</button>
+      </form>
+      <div class="chips" id="chips" aria-label="Filter by topic"></div>
+    </div>
+    <p id="shown" aria-live="polite"></p>
+    <ul class="grid" id="list"></ul>
+    <div class="morewrap"><button class="btn" type="button" id="more">Show all labs</button></div>
+  </div>
+</section>
+
+<section class="band" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eye">Skills</div>
+      <h2>Proven in the labs, <span class="grad">not just listed</span></h2>
+    </div>
+    <div class="skills rv">
+      <div class="card">
+        <h3>Protocols</h3>
+        <p class="sub">Number of GitHub write-ups on each topic. Tap one to see them.</p>
+        <div id="sklist"></div>
+      </div>
+      <div class="card">
+        <h3>Tools I use</h3>
+        <p class="sub">Simulators, monitoring and systems.</p>
+        <div class="toolset">
+          <span>Cisco Packet Tracer</span><span>GNS3</span><span>EVE-NG</span><span>PRTG</span><span>Wireshark</span><span>Cisco IOS</span><span>Cisco ASA</span><span>Python</span><span>Netmiko</span><span>VMware</span><span>Windows Server</span><span>Group Policy</span><span>Linux basics</span><span>Git and GitHub</span>
+        </div>
+        <div class="langs">
+          <h3>Languages</h3>
+          <p class="sub" style="margin:6px 0 0">English · Urdu · Pashto (native)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="automation" style="padding-top:0">
+  <div class="wrap auto">
+    <div class="rv">
+      <div class="eye">Automation</div>
+      <h2>Letting Python <span class="grad">test the network</span></h2>
+      <p style="margin-top:16px">My latest lab automates a gateway failover test on EVE-NG with Cisco IOL routers: VRRP with object tracking and redundant DHCP. The script shuts R2's uplink, checks that R3 takes over as master, then restores the link and checks that R2 takes the role back, while a PC keeps pinging.</p>
+      <ol class="path" aria-label="Automation learning path">
+        <li class="done">Python<small>Done</small></li>
+        <li class="now">Netmiko<small>Now</small></li>
+        <li>NETCONF, RESTCONF, YANG<small>Next</small></li>
+        <li>Ansible<small>Next</small></li>
+      </ol>
+    </div>
+    <div class="term rv">
+      <div class="bar"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><span>failover_test.py (shortened)</span><button class="btn" type="button" data-copy="#code">Copy</button></div>
+<pre id="code"><span class="c"># VRRP failover test: R2 tracks its uplink, R3 waits as backup</span>
+r2, r3 = <span class="f">open_router</span>(<span class="s">"R2"</span>), <span class="f">open_router</span>(<span class="s">"R3"</span>)
+
+<span class="c"># Shut R2's uplink: tracking drops its priority from 160 to 140</span>
+r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/0"</span>, <span class="s">"shutdown"</span>])
+time.<span class="f">sleep</span>(8)
+<span class="f">print</span>(<span class="s">"R3: "</span> + <span class="f">show</span>(r3, <span class="s">"show vrrp brief | include Et"</span>))
+
+<span class="c"># The PC still reaches R1 while R3 (priority 150) is master</span>
+<span class="f">print</span>(<span class="f">vpcs_run</span>(pc, [<span class="s">"ping 100.100.100.1 -c 3"</span>]))
+
+<span class="c"># Bring the uplink back: R2 returns to 160 and preempts</span>
+r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/0"</span>, <span class="s">"no shutdown"</span>])</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="certs" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eye">Certifications</div>
+      <h2>Certified, <span class="grad">and still climbing</span></h2>
+    </div>
+    <div class="certs rv">
+      <div class="card feat">
+        <div class="big grad">CCNA</div>
+        <div><h3>Cisco Certified Network Associate</h3><p>Exam 200-301 · Cisco</p></div>
+        <div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Certified June 2026</div>
+      </div>
+      <div class="card cert tilt"><span class="prog">In progress</span><h3>CCNP Enterprise</h3><p>ENCOR 350-401 and ENARSI 300-410</p></div>
+      <div class="card cert tilt"><div class="when">Oct – Dec 2025</div><h3>Cisco Networking Academy</h3><p>Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security and Automation</p></div>
+      <div class="card cert tilt"><div class="when">2023</div><h3>Networking Fundamentals</h3><p>Udemy</p></div>
+      <div class="card cert tilt"><div class="when">Safety</div><h3>NEBOSH and IOSH</h3><p>Health and safety certifications</p></div>
+    </div>
+    <div class="edu">
+      <h3 class="t rv">Education</h3>
+      <div class="certs rv">
+        <div class="card cert tilt"><div class="when">2019 – 2023</div><h3>BS Computer Science</h3><p>University of Malakand, Chakdara · CGPA 3.28/4.00</p></div>
+        <div class="card cert tilt"><div class="when">2019</div><h3>Diploma of Associate Engineering, Electrical</h3><p>Ganadhara College System, Chakdara</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-card rv">
+      <div class="eye">Contact</div>
+      <h2>Have a network role in mind? <span class="grad">Let's talk.</span></h2>
+      <p>Looking for Network Engineer and NOC Engineer roles. Based in Lower Dir, Khyber Pakhtunkhwa, Pakistan.</p>
+      <a class="mail grad" href="mailto:maazkm11@gmail.com">maazkm11@gmail.com</a>
+      <div class="cta">
+        <button class="btn pri" type="button" data-copy="maazkm11@gmail.com"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-mail"/></svg>Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/maazkhanms/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/Maazkhan7" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg><span>© 2026 Network with <b>Maaz Khan</b></span></span>
+    <span>Lab list from github.com/Maazkhan7 · latest write-up <span id="updated">22 Dec 2026</span></span>
+  </div>
+</footer>
+
+<script src="labs.js"></script>
+<script>
+{
+  let L = Array.isArray(window.LABS) ? window.LABS : [];
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmt = d => { const [y, m, dd] = d.split('-'); return `${+dd} ${MON[m - 1]} ${y}`; };
+  const GH = 'https://github.com/Maazkhan7/';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  /* menu */
+  const nav = $('#nav'), menu = $('#menu');
+  menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+  $('#links').addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
+
+  /* topics, tested on the repo name */
+  const SK = [
+    ['ospf', 'OSPF', /ospf/], ['eigrp', 'EIGRP', /eigrp/], ['bgp', 'BGP', /bgp/],
+    ['vlan', 'VLANs, trunking, inter-VLAN', /vlan|802\.1q|vtp|(^|-)svis?(-|$)|stick/],
+    ['stp', 'STP and PVST+', /(^|-)(stp|tp|pvst|spanning)(-|$)/], ['rip', 'RIPv2 and RIPng', /(^|-)rip/],
+    ['port', 'Port security, DHCP snooping', /port-security|snooping|hopping/], ['redis', 'Route redistribution', /redistribution/],
+    ['fhrp', 'HSRP and VRRP', /hsrp|vrrp/], ['acl', 'ACLs', /(^|-)acl(-|$)/], ['ether', 'EtherChannel', /etherchannel/],
+    ['ipv6', 'IPv6', /ipv6|ospfv3|ripng|slaac/], ['nat', 'NAT and PAT', /(^|-)(nat|pat)(-|$)/], ['vpn', 'IPsec VPN and VoIP', /ipsec|vpn|voip|cme|voice/]
+  ];
+  const SKmap = Object.fromEntries(SK.map(s => [s[0], s]));
+
+  /* the parts of the page built from the lab list; rebuilt when fresh data arrives from GitHub */
+  let tcount = {}, order = ['All'];
+  const build = () => {
+    if (L.length) {
+      $('#ghcount').textContent = L.length; $('#ghcount').dataset.to = L.length;
+      $('#updated').textContent = fmt(L[0].d);
+    }
+    /* month chart */
+    const by = {};
+    L.forEach(l => { const k = l.d.slice(0, 7); by[k] = (by[k] || 0) + 1; });
+    const keys = Object.keys(by).sort();
+    const max = Math.max(1, ...Object.values(by));
+    const chart = $('#chart');
+    chart.style.setProperty('--n', keys.length || 1);
+    chart.innerHTML = keys.map((k, i) => {
+      const [y, m] = k.split('-'); const v = by[k];
+      const note = k === '2026-06' ? `<em style="bottom:calc(${(v / max * 100).toFixed(1)}% + 8px)">CCNA</em>` : '';
+      return `<div class="col${v >= max * 0.9 ? ' hi' : ''}"><span class="v">${v}</span><span class="bar">${note}<i style="height:${(v / max * 100).toFixed(1)}%"></i></span><span class="m">${MON[m - 1]}${i === 0 || m === '01' ? ' \u2019' + y.slice(2) : ''}</span></div>`;
+    }).join('');
+    /* skill bars */
+    const counts = SK.map(([id, label, rx]) => [id, label, L.filter(l => rx.test(l.n.toLowerCase())).length]).sort((a, b) => b[2] - a[2]);
+    const smax = Math.max(1, ...counts.map(c => c[2]));
+    $('#sklist').innerHTML = counts.map(([id, label, n], i) =>
+      `<button type="button" class="sk" data-s="${id}"><b>${esc(label)}</b><span class="n">${n}</span><span class="track"><i style="width:${(n / smax * 100).toFixed(1)}%;animation-delay:${i * 60}ms"></i></span></button>`).join('');
+    /* topic chips */
+    tcount = {};
+    L.forEach(l => tcount[l.k] = (tcount[l.k] || 0) + 1);
+    order = ['All', ...Object.keys(tcount).sort((a, b) => tcount[b] - tcount[a] || a.localeCompare(b))];
+  };
+  build();
+
+  /* lab explorer */
+  let topic = 'All', q = '', rx = null, all = false;
+  const input = $('#q');
+  const PAGE = 9;
+  const match = l => {
+    if (topic !== 'All' && l.k !== topic) return false;
+    if (rx) return rx.test(l.n.toLowerCase());
+    if (!q) return true;
+    const hay = (l.t + ' ' + l.n + ' ' + l.s + ' ' + l.k).toLowerCase();
+    return q.toLowerCase().split(',').map(s => s.trim()).filter(Boolean).some(s => hay.includes(s));
+  };
+  const chips = () => {
+    $('#chips').innerHTML = order.map(t =>
+      `<button type="button" class="chip" aria-pressed="${t === topic}" data-t="${esc(t)}">${esc(t)}<span>${t === 'All' ? L.length : tcount[t]}</span></button>`).join('');
+  };
+  const render = () => {
+    const rows = L.filter(match);
+    const filtered = topic !== 'All' || q || rx;
+    const show = all || filtered ? rows : rows.slice(0, PAGE);
+    $('#list').innerHTML = show.map(l =>
+      `<li><a class="card lab" href="${GH}${encodeURIComponent(l.n)}" target="_blank" rel="noopener"><span class="row"><span class="tag">${esc(l.k)}</span><time datetime="${esc(l.d)}">${esc(fmt(l.d))}</time></span><h3>${esc(l.t)}</h3>${l.s ? `<p>${esc(l.s)}</p>` : ''}<span class="go">View on GitHub ↗</span></a></li>`).join('')
+      || '<li class="none">No lab matches that. Try OSPF, NAT or STP.</li>';
+    $('#shown').textContent = filtered ? `${rows.length} of ${L.length} labs` : (all ? `All ${L.length} labs, newest first` : `Latest ${show.length} of ${L.length} labs`);
+    const more = $('#more');
+    more.hidden = !!filtered || rows.length <= PAGE;
+    more.textContent = all ? 'Show fewer' : `Show all ${rows.length} labs`;
+  };
+  addEventListener('claude:export', e => e.detail.setRows('#list', L.filter(match).map(l => ({ Date: l.d, Lab: l.t, Topic: l.k, Summary: l.s, Link: GH + l.n }))));
+  const pick = id => {
+    const s = SKmap[id]; if (!s) return;
+    topic = 'All'; rx = s[2]; q = ''; all = false; input.value = s[1];
+    chips(); render();
+    $('#explorer').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    topic = b.dataset.t; if (rx) { rx = null; input.value = ''; }
+    chips(); render();
+  });
+  input.addEventListener('input', () => { q = input.value.trim(); rx = null; render(); });
+  $('#sform').addEventListener('submit', e => e.preventDefault());
+  $('#clear').addEventListener('click', () => { input.value = ''; q = ''; rx = null; topic = 'All'; chips(); render(); input.focus(); });
+  $('#more').addEventListener('click', () => { all = !all; render(); if (!all) $('#explorer').scrollIntoView({ block: 'start' }); });
+  $('#sklist').addEventListener('click', e => { const b = e.target.closest('.sk'); if (b) pick(b.dataset.s); });
+  chips(); render();
+
+  /* On the live website, read the repo list straight from GitHub, so a new repo shows up
+     without editing this page. labs.js stays as the fallback (and is used where fetch is blocked). */
+  const TOPICS = [
+    ['Redistribution', 'redistribution'], ['IPv6', 'ipv6|ospfv3|ripng|slaac'], ['VPN & voice', 'ipsec|vpn|voip|cme|voice'],
+    ['Redundancy', 'hsrp|vrrp|redundancy'], ['Enterprise builds', 'enterprise|campus'], ['BGP', 'bgp|ebgp|ibgp'],
+    ['OSPF', 'ospf'], ['EIGRP', 'eigrp'], ['RIP', 'rip|v2|ripv2'], ['Security', 'acl|port|snooping|ssh|telnet|hopping|firewall'],
+    ['NAT', 'nat|pat'], ['Switching', 'vlan|stp|tp|pvst|etherchannel|vtp|802\\.1q|svi|svis|stick|arp|mac']
+  ].map(([k, p]) => [k, new RegExp(`(?:^|-)(?:${p})(?=-|$)`)]);
+  const topicOf = n => { const low = n.toLowerCase(); for (const [k, re] of TOPICS) if (re.test(low)) return k; return 'Routing'; };
+  const titleOf = n => {
+    let t = n.replace(/^-+|-+$/g, '').replace(/^TP-/, 'STP-').replace(/-/g, ' ').replace(/\s+/g, ' ').trim()
+      .replace('Cisco Lab ', '').replace('Cisco s ', "Cisco's ").replace('dst mac src mac', 'dst-mac and src-mac');
+    if (t === t.toLowerCase()) t = t.split(' ').map(w => ['vlan', 'vtp', 'nat', 'pat', 'acl'].includes(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    return t;
+  };
+  const short = d => {
+    if (!d) return '';
+    d = d.replace(/\*\*|`/g, '').trim();
+    if (d.length <= 170) return d;
+    const c = d.slice(0, 170);
+    return c.slice(0, c.lastIndexOf(' ')).replace(/[ ,;:\u2014-]+$/, '') + '\u2026';
+  };
+  const SKIP = new Set(['maazkhan7', 'maazkhan7.github.io']);
+  (async () => {
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      let repos = [];
+      for (let page = 1; page <= 5; page++) {
+        const r = await fetch(`https://api.github.com/users/Maazkhan7/repos?per_page=100&page=${page}`);
+        if (!r.ok) return;
+        const batch = await r.json();
+        repos = repos.concat(batch);
+        if (batch.length < 100) break;
+      }
+      const fresh = repos.filter(r => !r.fork && !SKIP.has(r.name.toLowerCase()))
+        .map(r => ({ d: r.created_at.slice(0, 10), n: r.name, t: titleOf(r.name), k: topicOf(r.name), s: short(r.description) }))
+        .sort((a, b) => a.d === b.d ? (a.n < b.n ? 1 : -1) : (a.d < b.d ? 1 : -1));
+      if (fresh.length) { L = fresh; build(); chips(); render(); }
+    } catch (err) { /* keep labs.js */ }
+  })();
+
+  /* copy */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const src = b.dataset.copy;
+    const text = src.startsWith('#') ? document.querySelector(src).textContent : src;
+    const label = b.lastChild.textContent;
+    try { await navigator.clipboard.writeText(text); b.lastChild.textContent = 'Copied'; }
+    catch (err) { b.lastChild.textContent = 'Copy blocked'; }
+    setTimeout(() => { b.lastChild.textContent = label; }, 1600);
+  }));
+
+  /* typing roles */
+  const roles = ['Network Engineer', 'NOC Engineer', 'CCNA-certified engineer', 'Cisco lab builder', 'network automation learner'];
+  const typed = $('#typed');
+  if (!reduce) {
+    let r = 0, c = roles[0].length, del = true;
+    const step = () => {
+      const w = roles[r];
+      if (del) { c--; if (c <= 0) { del = false; r = (r + 1) % roles.length; } }
+      else { c++; if (c >= roles[r].length) { del = true; typed.textContent = roles[r]; return setTimeout(step, 1900); } }
+      typed.textContent = roles[r].slice(0, Math.max(c, 0)) || '\u200b';
+      setTimeout(step, del ? 38 : 70);
+    };
+    setTimeout(step, 2200);
+  }
+
+  /* count up */
+  const fmtNum = (v, dec) => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+  const countObs = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    countObs.unobserve(en.target);
+    if (reduce) return;
+    const el = en.target, to = +el.dataset.to, dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
+    const t0 = performance.now();
+    const run = t => { const p = Math.min(1, (t - t0) / 1400), e = 1 - (1 - p) ** 3; el.textContent = fmtNum(to * e, dec) + suf; if (p < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }), { threshold: 0.5 });
+  document.querySelectorAll('.count').forEach(el => countObs.observe(el));
+
+  /* tilt */
+  if (fine && !reduce) {
+    document.querySelectorAll('.tilt').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 10).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  /* 3D network globe around the photo */
+  const G = $('#globe'), cB = $('#gb'), cF = $('#gf');
+  const xB = cB.getContext('2d'), xF = cF.getContext('2d');
+  if (xB && xF) {
+    const N = 170, pts = [], ga = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) { const y = 1 - i / (N - 1) * 2, r = Math.sqrt(1 - y * y), a = i * ga; pts.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+    const edges = [], nb = pts.map(() => []), lim = Math.cos(0.34);
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+      const p = pts[i], o = pts[j];
+      if (p[0] * o[0] + p[1] * o[1] + p[2] * o[2] > lim) { nb[i].push(j); nb[j].push(i); edges.push([i, j]); }
+    }
+    const spr = document.createElement('canvas'); spr.width = spr.height = 32;
+    const sx = spr.getContext('2d'), gr = sx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(103,232,249,.95)'); gr.addColorStop(1, 'rgba(34,211,238,0)');
+    sx.fillStyle = gr; sx.fillRect(0, 0, 32, 32);
+    const pk = Array.from({ length: 18 }, () => { const e = edges[Math.floor(Math.random() * edges.length)]; return { a: e[0], b: e[1], t: Math.random(), s: 0.0007 + Math.random() * 0.0011 }; });
+    let W = 0, R = 0, PR = 0, C = 0, rotY = 0.6, tx = 0, ty = 0, ox = 0, oy = 0;
+    const P = new Array(N);
+    const size = () => {
+      const w = G.clientWidth, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (const c of [cB, cF]) { c.width = Math.round(w * dpr); c.height = Math.round(w * dpr); }
+      xB.setTransform(dpr, 0, 0, dpr, 0, 0); xF.setTransform(dpr, 0, 0, dpr, 0, 0);
+      W = w; C = w / 2; R = w * 0.43; PR = w * 0.29;
+    };
+    const draw = dt => {
+      rotY += dt * 0.00011; ox += (tx - ox) * 0.06; oy += (ty - oy) * 0.06;
+      const a = rotY + ox, b = 0.38 + oy, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+      for (let i = 0; i < N; i++) {
+        const [x, y, z] = pts[i], x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y2 = y * cb - z1 * sb, z2 = y * sb + z1 * cb, k = 2.8 / (2.8 - z2);
+        P[i] = [C + x1 * R * k, C + y2 * R * k, z2];
+      }
+      xB.clearRect(0, 0, W, W); xF.clearRect(0, 0, W, W);
+      const inPhoto = (x, y) => (x - C) ** 2 + (y - C) ** 2 < PR * PR;
+      xB.lineWidth = 1; xF.lineWidth = 1.1;
+      for (const [i, j] of edges) {
+        const p = P[i], o = P[j], z = (p[2] + o[2]) / 2, front = z >= 0, ctx = front ? xF : xB;
+        let al = front ? 0.16 + 0.34 * z : 0.05 + 0.12 * (1 + z);
+        if (front && inPhoto((p[0] + o[0]) / 2, (p[1] + o[1]) / 2)) al *= 0.22;
+        ctx.strokeStyle = `rgba(96,165,250,${al.toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(o[0], o[1]); ctx.stroke();
+      }
+      for (let i = 0; i < N; i++) {
+        const [x, y, z] = P[i], front = z >= 0, ctx = front ? xF : xB;
+        let al = front ? 0.55 + 0.45 * z : 0.12 + 0.2 * (1 + z);
+        if (front && inPhoto(x, y)) al *= 0.25;
+        ctx.fillStyle = `rgba(165,243,252,${al.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, y, 0.9 + 1.5 * (z + 1) / 2, 0, 6.2832); ctx.fill();
+      }
+      for (const k of pk) {
+        k.t += k.s * dt;
+        if (k.t >= 1) { const prev = k.a; k.a = k.b; const opts = nb[k.a].filter(n => n !== prev); k.b = (opts.length ? opts : nb[k.a])[Math.floor(Math.random() * (opts.length || nb[k.a].length))]; k.t = 0; }
+        const p = P[k.a], o = P[k.b], x = p[0] + (o[0] - p[0]) * k.t, y = p[1] + (o[1] - p[1]) * k.t, z = p[2] + (o[2] - p[2]) * k.t;
+        const front = z >= 0, ctx = front ? xF : xB, s = front ? 18 : 11;
+        ctx.globalAlpha = front ? (inPhoto(x, y) ? 0.3 : 1) : 0.35;
+        ctx.drawImage(spr, x - s / 2, y - s / 2, s, s);
+        ctx.globalAlpha = 1;
+      }
+    };
+    size(); draw(0);
+    const roG = new ResizeObserver(() => { size(); draw(0); });
+    roG.observe(G);
+    if (!reduce) {
+      let raf = 0, last = 0, on = false;
+      const loop = t => { const dt = last ? Math.min(50, t - last) : 16; last = t; draw(dt); raf = requestAnimationFrame(loop); };
+      const ioG = new IntersectionObserver(es => es.forEach(en => {
+        if (en.isIntersecting && !on) { on = true; last = 0; raf = requestAnimationFrame(loop); }
+        else if (!en.isIntersecting && on) { on = false; cancelAnimationFrame(raf); }
+      }));
+      ioG.observe(G);
+      G.addEventListener('pointermove', e => { const r = G.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - 0.5) * 1.2; ty = ((e.clientY - r.top) / r.height - 0.5) * 0.6; });
+      G.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+    }
+  }
+}
+</script>
+</body>
+</html>
