@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network with Maaz Khan</title>
-<meta name="claude:search" content="A dark, animated portfolio website for a network and NOC engineer. A photo sits inside a rotating 3D globe of network nodes with moving packets, followed by animated key figures, service cards, a career timeline, a searchable lab explorer with 100+ Cisco lab cards, a monthly lab chart, glowing skill bars, a code terminal, certification cards and a contact card. Navy and black with cyan and blue glow. Also called a personal website, CV site or developer portfolio.">
+<meta name="claude:search" content="A dark, animated portfolio website for a network and NOC engineer. A photo sits inside a rotating 3D globe of network nodes with moving packets, followed by animated key figures, service cards, a career timeline, a searchable lab explorer with 100+ Cisco lab cards, a monthly lab chart, a video player with lesson cards, glowing skill bars, a code terminal, certification cards and a contact card. Navy and black with cyan and blue glow. Also called a personal website, CV site or developer portfolio.">
 <meta name="description" content="Maaz Khan, CCNA-certified Network and NOC Engineer. 200+ hands-on Cisco labs and 24/7 NOC experience. Open to roles in Saudi Arabia and Pakistan.">
 <meta property="og:title" content="Network with Maaz Khan">
 <meta property="og:description" content="CCNA certified Network and NOC Engineer. 200+ hands-on Cisco labs.">
@@ -160,6 +160,26 @@ h1{font-size:clamp(42px,5.4vw,66px);font-weight:800;letter-spacing:-.02em;line-h
 .none{grid-column:1/-1;color:var(--mute);padding:24px;text-align:center}
 .morewrap{text-align:center;margin-top:26px}
 
+/* videos */
+.vfeat{display:grid;gap:22px 30px;align-items:center;padding:16px}
+@media(min-width:900px){.vfeat{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);padding:18px}}
+.player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(34,211,238,.35),0 24px 70px -24px rgba(34,211,238,.55)}
+.player video,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vinfo{padding:4px 8px 8px}
+.vinfo h3{font-size:clamp(22px,2.4vw,28px);margin:4px 0 12px}
+.vinfo p{color:var(--mute);margin:0 0 16px}
+.vmeta{display:flex;flex-wrap:wrap;gap:8px}
+.vmeta span{padding:6px 12px;border-radius:999px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);font-size:14px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:18px}
+.vcard{display:block;width:100%;padding:0;overflow:hidden;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.vcard .th{display:block;position:relative;aspect-ratio:16/9;background:#0b1730;overflow:hidden}
+.vcard .th img{width:100%;height:100%;object-fit:cover}
+.vcard .th::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(5,10,22,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%2322d3ee'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 0 0 1px rgba(34,211,238,.5)}
+.vcard .t{display:block;padding:14px 16px 16px}
+.vcard .t b{display:block;font:600 16px/1.35 Sora,Inter,sans-serif}
+.vcard .t small{color:var(--mute);font-size:13.5px}
+.vcard[aria-current=true]{border-color:var(--cyan)}
+
 /* skills */
 .skills{display:grid;gap:16px}
 @media(min-width:900px){.skills{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
@@ -261,7 +281,7 @@ footer .logo{width:30px;height:30px}
     <a class="brand" href="#top" aria-label="Network with Maaz Khan, back to top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg><span>Network with <b>Maaz Khan</b></span></a>
     <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="links" id="links" aria-label="Sections">
-      <a href="#about">About</a><a href="#journey">Journey</a><a href="#labs">Labs</a><a href="#skills">Skills</a><a href="#certs">Certifications</a>
+      <a href="#about">About</a><a href="#journey">Journey</a><a href="#labs">Labs</a><a href="#videos">Videos</a><a href="#skills">Skills</a><a href="#certs">Certifications</a>
       <a class="btn pri" href="#contact">Hire me</a>
     </nav>
   </div>
@@ -424,6 +444,18 @@ footer .logo{width:30px;height:30px}
   </div>
 </section>
 
+<section class="band" id="videos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eye">Videos</div>
+      <h2>Networking, <span class="grad">explained in Urdu</span></h2>
+      <p>Short lessons that start from zero, with English subtitles.</p>
+    </div>
+    <div class="card vfeat rv" id="vfeat"></div>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
 <section class="band" id="skills" style="padding-top:0">
   <div class="wrap">
     <div class="head rv">
@@ -535,6 +567,7 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
 </footer>
 
 <script src="labs.js"></script>
+<script src="videos.js"></script>
 <script>
 {
   let L = Array.isArray(window.LABS) ? window.LABS : [];
@@ -679,6 +712,29 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
       if (fresh.length) { L = fresh; build(); chips(); render(); }
     } catch (err) { /* keep labs.js */ }
   })();
+
+  /* videos: the first entry of videos.js plays in the big player, the rest are cards below it */
+  const V = Array.isArray(window.VIDEOS) ? window.VIDEOS : [];
+  const ytId = v => String(v.youtube || '').replace(/[^\w-]/g, '');
+  const vthumb = v => v.youtube ? `https://i.ytimg.com/vi/${ytId(v)}/hqdefault.jpg` : (v.poster || '');
+  const vmeta = v => [v.date ? fmt(v.date) : '', v.dur, v.lang].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+  let vcur = 0;
+  const vshow = i => {
+    vcur = i;
+    const v = V[i];
+    const media = v.youtube
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${ytId(v)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+      : `<video controls playsinline preload="metadata" poster="${esc(v.poster || '')}" src="${esc(v.src)}"></video>`;
+    $('#vfeat').innerHTML = `<div class="player">${media}</div><div class="vinfo"><div class="when">${i === 0 ? 'Latest video' : 'Video'}</div><h3>${esc(v.title)}</h3>${v.about ? `<p>${esc(v.about)}</p>` : ''}<div class="vmeta">${vmeta(v)}</div></div>`;
+    $('#vgrid').innerHTML = V.length < 2 ? '' : V.map((x, j) =>
+      `<button type="button" class="card vcard" data-v="${j}" aria-current="${j === i}"><span class="th">${vthumb(x) ? `<img src="${esc(vthumb(x))}" alt="" loading="lazy">` : ''}</span><span class="t"><b>${esc(x.title)}</b><small>${esc([x.date ? fmt(x.date) : '', x.dur].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+  };
+  if (V.length) vshow(0); else $('#videos').hidden = true;
+  $('#vgrid').addEventListener('click', e => {
+    const b = e.target.closest('.vcard'); if (!b) return;
+    vshow(+b.dataset.v);
+    $('#vfeat').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
 
   /* copy */
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
