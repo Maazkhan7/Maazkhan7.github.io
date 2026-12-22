@@ -14,11 +14,25 @@ GitHub): it becomes the summary on the lab card.
 `labs.js` is a saved copy of the list, used only if the GitHub API cannot be reached.
 Refresh it with `python fetch_github.py`.
 
+## How to add a video
+
+Open `videos.js` and add one line at the top of the list (newest first). For a YouTube video:
+
+```js
+{ youtube: "VIDEO_ID", title: "Video title", date: "2026-12-24", dur: "5:10", lang: "Urdu, English subtitles", about: "One line about it" },
+```
+
+`VIDEO_ID` is the part after `v=` or `youtu.be/` in the YouTube link. The newest video plays in the
+big player; older ones show as cards under it. YouTube is best for daily videos: keeping many
+video files in this repo would soon pass GitHub's size limits.
+
 ## Files
 
 | File | What it is |
 |---|---|
 | `index.html` | The whole website (HTML, CSS and JavaScript in one file) |
 | `labs.js` | Saved lab list, made by `fetch_github.py` |
+| `videos.js` | List of videos shown on the site |
+| `videos/` | Video files kept in the repo, with their thumbnails |
 | `photo.jpg` | Profile photo |
 | `logo.svg`, `logo.png` | Logo: an M drawn as network nodes and links |
