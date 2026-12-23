@@ -20,7 +20,7 @@ OWNER = "Maazkhan7"
 REPO = f"{OWNER}.github.io"
 GH = Path(os.environ["LOCALAPPDATA"]) / "Programs" / "gh-portable" / "bin" / "gh.exe"
 HERE = Path(__file__).parent
-FILES = ["index.html", "labs.js", "videos.js", "Maaz_Khan_Network_Engineer_CV.pdf", "photo.jpg", "logo.svg", "logo.png", "README.md", "fetch_github.py", "deploy.py"]
+FILES = ["index.html", "dates.js", "labs.js", "videos.js", "Maaz_Khan_Network_Engineer_CV.pdf", "photo.jpg", "logo.svg", "logo.png", "README.md", "fetch_github.py", "deploy.py"]
 FILES += sorted(p.relative_to(HERE).as_posix() for p in (HERE / "videos").glob("*") if p.is_file())
 TOKEN = subprocess.run([str(GH), "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
 
