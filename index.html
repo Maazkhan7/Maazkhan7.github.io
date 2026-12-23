@@ -98,6 +98,13 @@ h1{font-size:clamp(42px,5.4vw,66px);font-weight:800;letter-spacing:-.02em;line-h
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
 .stat b{display:block;font:800 clamp(40px,4.2vw,54px)/1 Sora,Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat span{display:block;color:var(--mute);margin-top:10px}
+.statnote{color:var(--mute);font-size:14.5px;margin:16px 0 0;max-width:80ch}
+@media(max-width:699px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stat{padding:18px 16px}
+  .stat b{font-size:clamp(26px,8vw,40px)}
+  .stat span{font-size:14px;line-height:1.4;margin-top:8px}
+}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
@@ -140,6 +147,7 @@ h1{font-size:clamp(42px,5.4vw,66px);font-weight:800;letter-spacing:-.02em;line-h
 .search input{width:100%;min-height:54px;padding:0 120px 0 50px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:16px Inter,system-ui,sans-serif}
 .search input::placeholder{color:#7584a6}
 .search input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.12);outline:none}
+.search input.on{border-color:var(--cyan);background:rgba(34,211,238,.08);color:var(--cyan);font-weight:600}
 .search .btn{position:absolute;right:5px;top:5px;min-height:44px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14.5px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
@@ -154,7 +162,7 @@ h1{font-size:clamp(42px,5.4vw,66px);font-weight:800;letter-spacing:-.02em;line-h
 .tag{font-size:13px;font-weight:600;color:var(--cyan);padding:4px 10px;border-radius:999px;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.28);white-space:nowrap}
 .lab time{color:var(--mute);font-size:13.5px;white-space:nowrap}
 .lab h3{font:600 17px/1.35 Sora,Inter,sans-serif}
-.lab p{color:var(--mute);font-size:14.5px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lab p{color:var(--mute);font-size:14.5px;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lab .go{margin-top:auto;padding-top:6px;color:var(--cyan);font-weight:600;font-size:14.5px}
 .lab:hover .go{text-decoration:underline}
 .none{grid-column:1/-1;color:var(--mute);padding:24px;text-align:center}
@@ -208,6 +216,10 @@ h1{font-size:clamp(42px,5.4vw,66px);font-weight:800;letter-spacing:-.02em;line-h
 .term .btn{min-height:38px;padding:0 14px;font-size:14px}
 pre{margin:0;padding:20px;font:14px/1.7 "JetBrains Mono",ui-monospace,Consolas,monospace;color:#cfe0ff}
 pre .c{color:#6f81a8}pre .s{color:#67e8f9}pre .f{color:#93c5fd}
+#code{counter-reset:ln;padding-left:12px}
+#code .ln::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2em;margin-right:16px;text-align:right;color:#3d4c70;user-select:none;-webkit-user-select:none}
+.proves{margin:0;padding:14px 18px;border-top:1px solid var(--line);background:rgba(34,211,238,.05);color:var(--mute);font-size:14.5px}
+.proves b{color:var(--cyan);font-weight:600}
 .path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:30px;list-style:none;padding:0;position:relative}
 .path li{position:relative;padding-top:30px;font-weight:600;font-size:15px}
 .path li::before{content:"";position:absolute;top:4px;left:0;width:18px;height:18px;border-radius:50%;border:2px solid var(--cyan);background:var(--bg)}
@@ -242,6 +254,11 @@ pre .c{color:#6f81a8}pre .s{color:#67e8f9}pre .f{color:#93c5fd}
 .mail{display:inline-block;font:800 clamp(24px,4.4vw,48px)/1.15 Sora,Inter,sans-serif;margin:26px 0 24px;text-decoration:none;overflow-wrap:anywhere}
 .mail:hover{text-decoration:underline;text-decoration-color:var(--cyan)}
 .cta-card .cta{justify-content:center;margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;max-width:920px;margin:28px auto 0;padding:0;list-style:none;text-align:left}
+.facts li{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(5,10,22,.5)}
+.facts small{display:block;color:var(--cyan);font-size:13px;font-weight:600;margin-bottom:3px}
+.facts span{font-weight:600;font-size:15px}
+@media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.facts li{padding:12px}.facts span{font-size:14px;line-height:1.4;display:block}}
 footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 footer .brand{font-size:15px;color:var(--ink)}
@@ -319,11 +336,12 @@ footer .logo{width:30px;height:30px}
 
 <section class="band" style="padding-top:0" aria-label="Key figures">
   <div class="wrap stats rv">
-    <div class="card stat tilt"><b class="grad count" data-to="200" data-suffix="+">200+</b><span>hands-on labs posted on LinkedIn</span></div>
-    <div class="card stat tilt"><b class="grad count" data-to="101" id="ghcount">101</b><span>lab write-ups on GitHub</span></div>
+    <div class="card stat tilt"><b class="grad count" data-to="200" data-suffix="+">200+</b><span>hands-on labs built, each posted on LinkedIn</span></div>
+    <div class="card stat tilt"><b class="grad count" data-to="111" id="ghcount">111</b><span>full lab write-ups on GitHub</span></div>
     <div class="card stat tilt"><b class="grad count" data-to="99.9" data-dec="1" data-suffix="%">99.9%</b><span>network uptime in a 24/7 NOC</span></div>
     <div class="card stat tilt"><b class="grad count" data-to="9500" data-suffix="+">9,500+</b><span>LinkedIn followers</span></div>
   </div>
+  <div class="wrap"><p class="statnote rv">200+ counts every lab I have built, 110+ of them before the CCNA. The GitHub number counts the full write-ups published so far, with topology, configs and verification, and it grows as I publish more.</p></div>
 </section>
 
 <section class="band" id="about">
@@ -449,7 +467,7 @@ footer .logo{width:30px;height:30px}
     <div class="head rv">
       <div class="eye">Videos</div>
       <h2>Networking, <span class="grad">explained in Urdu</span></h2>
-      <p>Short lessons that start from zero, with English subtitles.</p>
+      <p>Made for beginners: short Urdu lessons that start from zero, with English subtitles and everyday examples. New lessons are added here as they come out.</p>
     </div>
     <div class="card vfeat rv" id="vfeat"></div>
     <div class="vgrid" id="vgrid"></div>
@@ -511,6 +529,7 @@ time.<span class="f">sleep</span>(8)
 
 <span class="c"># Bring the uplink back: R2 returns to 160 and preempts</span>
 r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/0"</span>, <span class="s">"no shutdown"</span>])</pre>
+      <p class="proves"><b>What it proves:</b> the gateway moves from R2 to R3 and back on its own, and the PC never loses its path to R1.</p>
     </div>
   </div>
 </section>
@@ -528,9 +547,9 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
         <div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Certified June 2026</div>
       </div>
       <div class="card cert tilt"><span class="prog">In progress</span><h3>CCNP Enterprise</h3><p>ENCOR 350-401 and ENARSI 300-410</p></div>
-      <div class="card cert tilt"><div class="when">Oct – Dec 2025</div><h3>Cisco Networking Academy</h3><p>Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security and Automation</p></div>
-      <div class="card cert tilt"><div class="when">2023</div><h3>Networking Fundamentals</h3><p>Udemy</p></div>
-      <div class="card cert tilt"><div class="when">Safety</div><h3>NEBOSH and IOSH</h3><p>Health and safety certifications</p></div>
+      <div class="card cert tilt"><div class="when">Coursework · Oct – Dec 2025</div><h3>Cisco Networking Academy</h3><p>Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security and Automation</p></div>
+      <div class="card cert tilt"><div class="when">Coursework · 2023</div><h3>Networking Fundamentals</h3><p>Udemy</p></div>
+      <div class="card cert tilt"><div class="when">Safety</div><h3>NEBOSH and IOSH</h3><p>Workplace health and safety, for safe work on site, in comms rooms and in data centres</p></div>
     </div>
     <div class="edu">
       <h3 class="t rv">Education</h3>
@@ -548,6 +567,14 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
       <div class="eye">Contact</div>
       <h2>Have a network role in mind? <span class="grad">Let's talk.</span></h2>
       <p>Looking for Network Engineer and NOC Engineer roles. Based in Lower Dir, Khyber Pakhtunkhwa, Pakistan.</p>
+      <ul class="facts" aria-label="At a glance">
+        <li><small>Roles</small><span>Network Engineer, NOC Engineer</span></li>
+        <li><small>Open to</small><span>Saudi Arabia and Pakistan, willing to relocate</span></li>
+        <li><small>Certified</small><span>CCNA 200-301, June 2026</span></li>
+        <li><small>Experience</small><span>24/7 NOC and campus IT support</span></li>
+        <li><small>Nationality</small><span>Pakistani</span></li>
+        <li><small>Languages</small><span>English, Urdu, Pashto</span></li>
+      </ul>
       <a class="mail grad" href="mailto:maazkm11@gmail.com">maazkm11@gmail.com</a>
       <div class="cta">
         <button class="btn pri" type="button" data-copy="maazkm11@gmail.com"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-mail"/></svg>Copy email</button>
@@ -629,7 +656,7 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
   /* lab explorer */
   let topic = 'All', q = '', rx = null, all = false;
   const input = $('#q');
-  const PAGE = 9;
+  const PAGE = 6;
   const match = l => {
     if (topic !== 'All' && l.k !== topic) return false;
     if (rx) return rx.test(l.n.toLowerCase());
@@ -639,7 +666,7 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
   };
   const chips = () => {
     $('#chips').innerHTML = order.map(t =>
-      `<button type="button" class="chip" aria-pressed="${t === topic}" data-t="${esc(t)}">${esc(t)}<span>${t === 'All' ? L.length : tcount[t]}</span></button>`).join('');
+      `<button type="button" class="chip" aria-pressed="${t === topic && !(rx && t === 'All')}" data-t="${esc(t)}">${esc(t)}<span>${t === 'All' ? L.length : tcount[t]}</span></button>`).join('');
   };
   const render = () => {
     const rows = L.filter(match);
@@ -648,7 +675,8 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
     $('#list').innerHTML = show.map(l =>
       `<li><a class="card lab" href="${GH}${encodeURIComponent(l.n)}" target="_blank" rel="noopener"><span class="row"><span class="tag">${esc(l.k)}</span><time datetime="${esc(l.d)}">${esc(fmt(l.d))}</time></span><h3>${esc(l.t)}</h3>${l.s ? `<p>${esc(l.s)}</p>` : ''}<span class="go">View on GitHub ↗</span></a></li>`).join('')
       || '<li class="none">No lab matches that. Try OSPF, NAT or STP.</li>';
-    $('#shown').textContent = filtered ? `${rows.length} of ${L.length} labs` : (all ? `All ${L.length} labs, newest first` : `Latest ${show.length} of ${L.length} labs`);
+    input.classList.toggle('on', !!rx);
+    $('#shown').textContent = rx ? `${rows.length} labs on ${input.value}. Press Clear to see all.` : filtered ? `${rows.length} of ${L.length} labs` : (all ? `All ${L.length} labs, newest first` : `Latest ${show.length} of ${L.length} labs`);
     const more = $('#more');
     more.hidden = !!filtered || rows.length <= PAGE;
     more.textContent = all ? 'Show fewer' : `Show all ${rows.length} labs`;
@@ -665,7 +693,7 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
     topic = b.dataset.t; if (rx) { rx = null; input.value = ''; }
     chips(); render();
   });
-  input.addEventListener('input', () => { q = input.value.trim(); rx = null; render(); });
+  input.addEventListener('input', () => { q = input.value.trim(); if (rx) { rx = null; chips(); } render(); });
   $('#sform').addEventListener('submit', e => e.preventDefault());
   $('#clear').addEventListener('click', () => { input.value = ''; q = ''; rx = null; topic = 'All'; chips(); render(); input.focus(); });
   $('#more').addEventListener('click', () => { all = !all; render(); if (!all) $('#explorer').scrollIntoView({ block: 'start' }); });
@@ -692,7 +720,7 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
     d = d.replace(/\*\*|`/g, '').trim();
     if (d.length <= 170) return d;
     const c = d.slice(0, 170);
-    return c.slice(0, c.lastIndexOf(' ')).replace(/[ ,;:\u2014-]+$/, '') + '\u2026';
+    return c.slice(0, c.lastIndexOf(' ')).replace(/[ ,;:|\u2014-]+$/, '') + '\u2026';
   };
   const SKIP = new Set(['maazkhan7', 'maazkhan7.github.io']);
   (async () => {
@@ -737,6 +765,10 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
   });
 
   /* copy */
+  /* line numbers for the code sample (CSS counters, so Copy still gets clean code) */
+  const code = $('#code');
+  code.innerHTML = code.innerHTML.split('\n').map(l => `<span class="ln">${l}</span>`).join('\n');
+
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const src = b.dataset.copy;
     const text = src.startsWith('#') ? document.querySelector(src).textContent : src;
