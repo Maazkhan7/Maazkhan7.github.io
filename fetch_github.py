@@ -11,7 +11,7 @@ import urllib.request
 from pathlib import Path
 
 USER = "Maazkhan7"
-SKIP = {USER.lower(), f"{USER}.github.io".lower()}  # profile README and website repos are not labs
+SKIP = {USER.lower(), f"{USER}.github.io".lower(), "ccna-labs", "ccnp-encor-enarsi-labs"}  # profile README and website repos are not labs
 
 # First match wins. Each repo gets one topic for the filter chips.
 # Patterns match whole words of the repo name (words are split by "-").
