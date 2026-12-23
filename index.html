@@ -56,7 +56,8 @@ h2{font-size:clamp(30px,3.8vw,46px);font-weight:700;letter-spacing:-.01em}
 .links{display:flex;align-items:center;gap:26px;margin-left:auto}
 .links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:10px 0;transition:color .2s}
 .links a:hover{color:var(--ink)}
-.links .btn{color:#03101f;min-height:42px;padding:0 18px}
+.links .btn{color:#03101f;min-height:42px;padding:0 18px;white-space:nowrap}
+@media(min-width:900px) and (max-width:1139px){.links{gap:16px}.links a{font-size:14.5px}.links .btn{padding:0 14px}}
 #menu{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
 #menu svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 @media(max-width:899px){
@@ -188,6 +189,30 @@ h1{font-size:clamp(42px,5.4vw,66px);font-weight:800;letter-spacing:-.02em;line-h
 .vcard .t small{color:var(--mute);font-size:13.5px}
 .vcard[aria-current=true]{border-color:var(--cyan)}
 
+/* linkedin posts */
+.pfeat{display:grid;gap:20px 36px;margin-bottom:18px;background:radial-gradient(circle at 100% 0%,rgba(59,130,246,.2),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-color:rgba(34,211,238,.35)}
+@media(min-width:900px){.pfeat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:32px}}
+.pfeat h3{font-size:clamp(24px,2.6vw,32px);margin:6px 0 12px}
+.pfeat p{color:var(--mute);margin:0}
+.lessons{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.lessons li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);font-weight:500}
+.lessons li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+.post{display:flex;flex-direction:column;gap:10px;height:100%}
+.post .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.post time{color:var(--mute);font-size:13.5px;white-space:nowrap}
+.post h3{font:600 17px/1.35 Sora,Inter,sans-serif}
+.post p{color:var(--mute);font-size:14.5px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post .learn{margin-top:auto;padding:12px 14px;border-radius:12px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.18);font-size:14px}
+.post .learn b{display:block;color:var(--cyan);font-size:12.5px;font-weight:600;margin-bottom:4px}
+.post .hash{display:flex;flex-wrap:wrap;gap:4px 10px;color:#7f93bd;font-size:13px}
+.pmore{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.verify{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--cyan);font-weight:600;font-size:14.5px;text-decoration:none}
+.verify:hover{text-decoration:underline}
+.vlinks{margin-top:12px;font-size:14px;color:var(--mute)}
+.vlinks a{color:var(--cyan);font-weight:600;text-decoration:none}
+.vlinks a:hover{text-decoration:underline}
+
 /* skills */
 .skills{display:grid;gap:16px}
 @media(min-width:900px){.skills{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
@@ -303,7 +328,7 @@ footer .logo{width:30px;height:30px}
     <a class="brand" href="#top" aria-label="Network with Maaz Khan, back to top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg><span>Network with <b>Maaz Khan</b></span></a>
     <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="links" id="links" aria-label="Sections">
-      <a href="#about">About</a><a href="#journey">Journey</a><a href="#labs">Labs</a><a href="#videos">Videos</a><a href="#skills">Skills</a><a href="#certs">Certifications</a>
+      <a href="#about">About</a><a href="#journey">Journey</a><a href="#labs">Labs</a><a href="#videos">Videos</a><a href="#posts">Posts</a><a href="#skills">Skills</a><a href="#certs">Certifications</a>
       <a class="btn pri" href="#contact">Hire me</a>
     </nav>
   </div>
@@ -480,6 +505,22 @@ footer .logo{width:30px;height:30px}
   </div>
 </section>
 
+<section class="band" id="posts" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eye">From LinkedIn</div>
+      <h2>Learning in public, <span class="grad">one lab at a time</span></h2>
+      <p>Every lab goes on LinkedIn, where 9,500+ people follow along: what I built, what broke and what I learned. These are my latest posts.</p>
+    </div>
+    <div class="card pfeat rv" id="pfeat"></div>
+    <ul class="pgrid" id="plist"></ul>
+    <div class="pmore">
+      <button class="btn" type="button" id="pmore">Show more posts</button>
+      <a class="btn" href="https://www.linkedin.com/in/maazkhanms/recent-activity/all/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg>See all posts on LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="skills" style="padding-top:0">
   <div class="wrap">
     <div class="head rv">
@@ -549,11 +590,11 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
     <div class="certs rv">
       <div class="card feat">
         <div class="big grad">CCNA</div>
-        <div><h3>Cisco Certified Network Associate</h3><p>Exam 200-301 · Cisco</p></div>
+        <div><h3>Cisco Certified Network Associate</h3><p>Exam 200-301 · Cisco · valid until June 2029</p><a class="verify" href="https://www.credly.com/badges/dcb9ae81-3612-4ebb-9aad-e10d476511c2" target="_blank" rel="noopener">Verify on Credly ↗</a></div>
         <div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Certified June 2026</div>
       </div>
       <div class="card cert tilt"><span class="prog">In progress</span><h3>CCNP Enterprise</h3><p>ENCOR 350-401 and ENARSI 300-410</p></div>
-      <div class="card cert tilt"><div class="when">Coursework · Oct – Dec 2025</div><h3>CCNA course, Cisco Networking Academy</h3><p>All three CCNA courses completed: Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security and Automation</p></div>
+      <div class="card cert tilt"><div class="when">Coursework · Oct – Dec 2025</div><h3>CCNA course, Cisco Networking Academy</h3><p>All three CCNA courses completed: Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security and Automation</p><div class="vlinks">Verify on Credly: <a href="https://www.credly.com/badges/a1b0a492-4eb7-4ce7-9eae-25f7fb4e5ad7" target="_blank" rel="noopener" title="Introduction to Networks">ITN ↗</a> · <a href="https://www.credly.com/badges/bab7f33a-0aa0-4247-9b9a-95eb9d0f37db" target="_blank" rel="noopener" title="Switching, Routing and Wireless Essentials">SRWE ↗</a> · <a href="https://www.credly.com/badges/f735c332-816d-44d5-8a19-a19731dbf990" target="_blank" rel="noopener" title="Enterprise Networking, Security and Automation">ENSA ↗</a></div></div>
       <div class="card cert tilt"><div class="when">Coursework · 2023</div><h3>Networking Fundamentals</h3><p>Udemy</p></div>
       <div class="card cert tilt"><div class="when">Safety</div><h3>NEBOSH and IOSH</h3><p>Workplace health and safety, for safe work on site, in comms rooms and in data centres</p></div>
     </div>
@@ -606,6 +647,7 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
 <script src="dates.js"></script>
 <script src="labs.js"></script>
 <script src="videos.js"></script>
+<script src="posts.js"></script>
 <script>
 {
   const DATES = window.LAB_DATES || {};
@@ -775,6 +817,28 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
     const b = e.target.closest('.vcard'); if (!b) return;
     vshow(+b.dataset.v);
     $('#vfeat').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  /* LinkedIn posts: posts.js is made by linkedin_posts.py from the LinkedIn data export */
+  const P = window.POSTS || {};
+  const PL = Array.isArray(P.posts) ? P.posts : [];
+  const PSTEP = 6;
+  let pcount = PSTEP;
+  const pcard = p => `<li><article class="card post"><span class="row"><span class="tag">${esc(p.n || (p.g && p.g[0]) || 'Post')}</span><time datetime="${esc(p.d)}">${esc(fmt(p.d))}</time></span><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.l && p.l.length ? `<div class="learn"><b>What I learned</b>${esc(p.l[0])}</div>` : ''}${p.g && p.g.length ? `<div class="hash">${p.g.map(g => `<span>#${esc(g)}</span>`).join('')}</div>` : ''}</article></li>`;
+  const prender = () => {
+    $('#plist').innerHTML = PL.slice(0, pcount).map(pcard).join('');
+    const m = $('#pmore');
+    m.hidden = PL.length <= PSTEP;
+    m.textContent = pcount >= PL.length ? 'Show fewer' : `Show more posts (${PL.length - pcount} more)`;
+  };
+  if (P.featured) {
+    const f = P.featured;
+    $('#pfeat').innerHTML = `<div><div class="when">Milestone · ${esc(fmt(f.d))}</div><h3>${esc(f.t)}</h3><p>${esc(f.s)}</p></div>${f.l && f.l.length ? `<div><div class="when">What these labs taught me</div><ul class="lessons">${f.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
+  } else $('#pfeat').hidden = true;
+  if (PL.length || P.featured) prender(); else $('#posts').hidden = true;
+  $('#pmore').addEventListener('click', () => {
+    if (pcount >= PL.length) { pcount = PSTEP; prender(); $('#plist').scrollIntoView({ block: 'start' }); }
+    else { pcount += 12; prender(); }
   });
 
   /* copy */
