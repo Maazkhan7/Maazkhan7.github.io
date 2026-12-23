@@ -36,6 +36,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .eye{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-weight:600;font-size:15px;margin-bottom:12px}
 .eye::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
 h2{font-size:clamp(30px,3.8vw,46px);font-weight:700;letter-spacing:-.01em}
+[hidden]{display:none!important}
 .head{max-width:740px;margin-bottom:40px}
 .head p{color:var(--mute);font-size:17.5px;margin-top:14px}
 .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:20px;padding:24px;transition:border-color .25s,box-shadow .25s,transform .25s}
@@ -326,6 +327,7 @@ footer .logo{width:30px;height:30px}
     </g>
     <path id="i-gh" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
     <path id="i-in" d="M0 1.15C0 .51.53 0 1.18 0h13.64C15.47 0 16 .51 16 1.15v13.7c0 .64-.53 1.15-1.18 1.15H1.18C.53 16 0 15.49 0 14.85zm4.94 12.25V6.17h-2.4v7.23zm-1.2-8.21c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.4 3.23 2.4 3.93c0 .7.52 1.25 1.33 1.25zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.85.7-2.17 1.19V6.17h-2.4c.03.68 0 7.23 0 7.23z"/>
+    <path id="i-yt" d="M8.05 2h.09c.82 0 4.99.03 6.11.34a2 2 0 0 1 1.42 1.42c.1.38.17.88.22 1.4l.01.1.02.26.01.1c.06.92.07 1.77.07 1.96v.08c0 .19-.01 1.1-.08 2.06l-.01.1-.01.1c-.05.58-.12 1.14-.23 1.56a2 2 0 0 1-1.42 1.42c-1.16.31-5.57.33-6.18.33h-.14c-.31 0-1.59 0-2.93-.05l-.17-.01-.09-.01-.17-.01-.17-.01c-1.11-.05-2.17-.13-2.65-.26a2 2 0 0 1-1.42-1.42c-.11-.42-.18-.99-.23-1.56L.09 9.82l-.01-.1A31 31 0 0 1 0 7.68v-.12c0-.22.01-.96.06-1.78l.01-.1v-.05l.01-.1.02-.26.01-.1c.05-.52.12-1.02.22-1.4a2 2 0 0 1 1.42-1.42c.49-.13 1.54-.21 2.65-.26l.17-.01.17-.01h.09l.17-.01A100 100 0 0 1 7.86 2zM6.4 5.21v4.82l4.16-2.41z"/>
     <path id="i-mail" d="M1.5 3h13A1.5 1.5 0 0 1 16 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5v-7A1.5 1.5 0 0 1 1.5 3zm.3 1.5L8 8.6l6.2-4.1H1.8zM14.5 5.9 8.4 9.9a.7.7 0 0 1-.8 0L1.5 5.9v5.6h13z"/>
   </defs>
 </svg>
@@ -352,9 +354,9 @@ footer .logo{width:30px;height:30px}
       <div class="cta">
         <a class="btn pri" href="#labs">Explore my labs</a>
         <a class="btn" href="Maaz_Khan_Network_Engineer_CV.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a>
-        <a class="btn icon" href="#contact" aria-label="Contact details" title="Contact details"><svg viewBox="0 0 16 16"><use href="#i-mail"/></svg></a>
         <a class="btn icon" href="https://www.linkedin.com/in/maazkhanms/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16"><use href="#i-in"/></svg></a>
         <a class="btn icon" href="https://github.com/Maazkhan7" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub profile"><svg viewBox="0 0 16 16"><use href="#i-gh"/></svg></a>
+        <a class="btn icon" href="https://www.youtube.com/@NetworkingwithMaaz" target="_blank" rel="noopener" aria-label="YouTube channel" title="YouTube channel"><svg viewBox="0 0 16 16"><use href="#i-yt"/></svg></a>
       </div>
     </div>
     <div class="globe-col">
@@ -504,11 +506,15 @@ footer .logo{width:30px;height:30px}
   <div class="wrap">
     <div class="head rv">
       <div class="eye">Videos</div>
-      <h2>Networking, <span class="grad">explained in Urdu</span></h2>
-      <p>Made for beginners: short Urdu lessons that start from zero, with English subtitles and everyday examples. New lessons are added here as they come out.</p>
+      <h2>Networking and automation, <span class="grad">explained in Urdu</span></h2>
+      <p>Short Urdu lessons with English subtitles: networking from zero, then automating real Cisco labs with Python. Every new video on my YouTube channel shows up here on its own.</p>
     </div>
     <div class="card vfeat rv" id="vfeat"></div>
     <div class="vgrid" id="vgrid"></div>
+    <div class="pmore">
+      <button class="btn" type="button" id="vmore" hidden>Show more videos</button>
+      <a class="btn" href="https://www.youtube.com/@NetworkingwithMaaz?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-yt"/></svg>Subscribe on YouTube ↗</a>
+    </div>
   </div>
 </section>
 
@@ -648,6 +654,7 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
         <a class="btn" href="Maaz_Khan_Network_Engineer_CV.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV (PDF)</a>
         <a class="btn" href="https://www.linkedin.com/in/maazkhanms/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
         <a class="btn" href="https://github.com/Maazkhan7" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+        <a class="btn" href="https://www.youtube.com/@NetworkingwithMaaz" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a>
       </div>
     </div>
   </div>
@@ -664,6 +671,7 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
 <script src="dates.js"></script>
 <script src="labs.js"></script>
 <script src="videos.js"></script>
+<script src="youtube.js"></script>
 <script src="posts.js"></script>
 <script>
 {
@@ -813,12 +821,26 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
     } catch (err) { /* keep labs.js */ }
   })();
 
-  /* videos: the first entry of videos.js plays in the big player, the rest are cards below it */
-  const V = Array.isArray(window.VIDEOS) ? window.VIDEOS : [];
+  /* videos: YouTube uploads (youtube.js, kept up to date by the GitHub Action in .github/workflows/youtube.yml)
+     plus the hand-written videos.js, newest first. The newest plays in the big player, the rest are cards.
+     A videos.js entry is left out when the same video is already on YouTube (same video ID, or same title). */
+  const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const YT = (Array.isArray(window.YOUTUBE) ? window.YOUTUBE : []).filter(v => v && v.youtube);
+  const ytIds = new Set(YT.map(v => v.youtube)), ytTitles = new Set(YT.map(v => norm(v.title)));
+  const V = [...YT, ...(Array.isArray(window.VIDEOS) ? window.VIDEOS : []).filter(v => v.youtube ? !ytIds.has(v.youtube) : !ytTitles.has(norm(v.title)))]
+    .map((v, k) => ({ v, k })).sort((a, b) => String(b.v.date || '').localeCompare(String(a.v.date || '')) || a.k - b.k).map(x => x.v);
   const ytId = v => String(v.youtube || '').replace(/[^\w-]/g, '');
   const vthumb = v => v.youtube ? `https://i.ytimg.com/vi/${ytId(v)}/hqdefault.jpg` : (v.poster || '');
   const vmeta = v => [v.date ? fmt(v.date) : '', v.dur, v.lang].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
-  let vcur = 0;
+  let vcur = 0, vlimit = 6;
+  const vcards = () => {
+    $('#vgrid').innerHTML = V.length < 2 ? '' : V.slice(0, vlimit).map((x, j) =>
+      `<button type="button" class="card vcard" data-v="${j}" aria-current="${j === vcur}"><span class="th">${vthumb(x) ? `<img src="${esc(vthumb(x))}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="t"><b>${esc(x.title)}</b><small>${esc([x.date ? fmt(x.date) : '', x.dur].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+    const m = $('#vmore');
+    m.hidden = V.length <= vlimit;
+    m.textContent = `Show more videos (${V.length - vlimit} more)`;
+  };
+  $('#vmore').addEventListener('click', () => { vlimit += 12; vcards(); });
   const vshow = i => {
     vcur = i;
     const v = V[i];
@@ -826,8 +848,7 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${ytId(v)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
       : `<video controls playsinline preload="metadata" poster="${esc(v.poster || '')}" src="${esc(v.src)}"></video>`;
     $('#vfeat').innerHTML = `<div class="player">${media}</div><div class="vinfo"><div class="when">${i === 0 ? 'Latest video' : 'Video'}</div><h3>${esc(v.title)}</h3>${v.about ? `<p>${esc(v.about)}</p>` : ''}<div class="vmeta">${vmeta(v)}</div></div>`;
-    $('#vgrid').innerHTML = V.length < 2 ? '' : V.map((x, j) =>
-      `<button type="button" class="card vcard" data-v="${j}" aria-current="${j === i}"><span class="th">${vthumb(x) ? `<img src="${esc(vthumb(x))}" alt="" loading="lazy">` : ''}</span><span class="t"><b>${esc(x.title)}</b><small>${esc([x.date ? fmt(x.date) : '', x.dur].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+    vcards();
   };
   if (V.length) vshow(0); else $('#videos').hidden = true;
   $('#vgrid').addEventListener('click', e => {
