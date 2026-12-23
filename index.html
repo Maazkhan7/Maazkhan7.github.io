@@ -245,6 +245,9 @@ pre .c{color:#6f81a8}pre .s{color:#67e8f9}pre .f{color:#93c5fd}
 #code .ln::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2em;margin-right:16px;text-align:right;color:#3d4c70;user-select:none;-webkit-user-select:none}
 .proves{margin:0;padding:14px 18px;border-top:1px solid var(--line);background:rgba(34,211,238,.05);color:var(--mute);font-size:14.5px}
 .proves b{color:var(--cyan);font-weight:600}
+.term .bar.out{border-top:1px solid var(--line);padding:10px 16px}
+.term .bar.out span{margin-left:0}
+pre.out{padding:16px 20px;font-size:13.5px}
 .path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:30px;list-style:none;padding:0;position:relative}
 .path li{position:relative;padding-top:30px;font-weight:600;font-size:15px}
 .path li::before{content:"";position:absolute;top:4px;left:0;width:18px;height:18px;border-radius:50%;border:2px solid var(--cyan);background:var(--bg)}
@@ -345,9 +348,9 @@ footer .logo{width:30px;height:30px}
       <div class="cta">
         <a class="btn pri" href="#labs">Explore my labs</a>
         <a class="btn" href="Maaz_Khan_Network_Engineer_CV.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a>
-        <a class="btn icon" href="#contact" aria-label="Contact me" title="Contact me"><svg viewBox="0 0 16 16"><use href="#i-mail"/></svg></a>
-        <a class="btn icon" href="https://www.linkedin.com/in/maazkhanms/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16"><use href="#i-in"/></svg></a>
-        <a class="btn icon" href="https://github.com/Maazkhan7" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16"><use href="#i-gh"/></svg></a>
+        <a class="btn icon" href="#contact" aria-label="Contact details" title="Contact details"><svg viewBox="0 0 16 16"><use href="#i-mail"/></svg></a>
+        <a class="btn icon" href="https://www.linkedin.com/in/maazkhanms/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16"><use href="#i-in"/></svg></a>
+        <a class="btn icon" href="https://github.com/Maazkhan7" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub profile"><svg viewBox="0 0 16 16"><use href="#i-gh"/></svg></a>
       </div>
     </div>
     <div class="globe-col">
@@ -530,7 +533,7 @@ footer .logo{width:30px;height:30px}
     <div class="skills rv">
       <div class="card">
         <h3>Protocols</h3>
-        <p class="sub">Number of GitHub write-ups on each topic. Tap one to see them.</p>
+        <p class="sub">Number of GitHub write-ups that cover each topic. One lab can count under more than one topic. Tap one to see them.</p>
         <div id="sklist"></div>
       </div>
       <div class="card">
@@ -553,7 +556,7 @@ footer .logo{width:30px;height:30px}
     <div class="rv">
       <div class="eye">Automation</div>
       <h2>Letting Python <span class="grad">test the network</span></h2>
-      <p style="margin-top:16px">My latest lab automates a gateway failover test on EVE-NG with Cisco IOL routers: VRRP with object tracking and redundant DHCP. The script shuts R2's uplink, checks that R3 takes over as master, then restores the link and checks that R2 takes the role back, while a PC keeps pinging.</p>
+      <p style="margin-top:16px">My latest lab automates a gateway failover test on EVE-NG with Cisco IOL routers: VRRP with object tracking and redundant DHCP. The script shuts R2's uplink, checks that R3 takes over as master, then restores the link and checks that R2 takes the role back. After each step a PC pings R1 to prove the path still works.</p>
       <ol class="path" aria-label="Automation learning path">
         <li class="done">Python<small>Done</small></li>
         <li class="now">Netmiko<small>Now</small></li>
@@ -576,7 +579,17 @@ time.<span class="f">sleep</span>(8)
 
 <span class="c"># Bring the uplink back: R2 returns to 160 and preempts</span>
 r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/0"</span>, <span class="s">"no shutdown"</span>])</pre>
-      <p class="proves"><b>What it proves:</b> the gateway moves from R2 to R3 and back on its own, and the PC never loses its path to R1.</p>
+      <p class="proves"><b>What it proves:</b> the gateway moves from R2 to R3 and back on its own, and the PC reaches R1 after each move.</p>
+      <div class="bar out"><span>Real output from the test run (shortened)</span></div>
+<pre class="out" aria-label="Real output from the failover test"><span class="c"># Step 2: R2's uplink shut down</span>
+R2  Et0/1  priority <span class="s">140</span>  <span class="f">Backup</span>
+R3  Et0/0  priority <span class="s">150</span>  <span class="f">Master</span>
+PC  ping R1 loopback: <span class="s">3/3 replies</span>, ttl 254
+
+<span class="c"># Step 3: uplink back, R2 preempts</span>
+R2  Et0/1  priority <span class="s">160</span>  <span class="f">Master</span>
+R3  Et0/0  priority <span class="s">150</span>  <span class="f">Backup</span>
+PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
     </div>
   </div>
 </section>
@@ -593,7 +606,7 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
         <div><h3>Cisco Certified Network Associate</h3><p>Exam 200-301 · Cisco · valid until June 2029</p><a class="verify" href="https://www.credly.com/badges/dcb9ae81-3612-4ebb-9aad-e10d476511c2" target="_blank" rel="noopener">Verify on Credly ↗</a></div>
         <div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Certified June 2026</div>
       </div>
-      <div class="card cert tilt"><span class="prog">In progress</span><h3>CCNP Enterprise</h3><p>ENCOR 350-401 and ENARSI 300-410</p></div>
+      <div class="card cert tilt"><span class="prog">Preparing</span><h3>CCNP Enterprise</h3><p>Preparing for ENCOR 350-401 and ENARSI 300-410</p></div>
       <div class="card cert tilt"><div class="when">Coursework · Oct – Dec 2025</div><h3>CCNA course, Cisco Networking Academy</h3><p>All three CCNA courses completed: Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security and Automation</p><div class="vlinks">Verify on Credly: <a href="https://www.credly.com/badges/a1b0a492-4eb7-4ce7-9eae-25f7fb4e5ad7" target="_blank" rel="noopener" title="Introduction to Networks">ITN ↗</a> · <a href="https://www.credly.com/badges/bab7f33a-0aa0-4247-9b9a-95eb9d0f37db" target="_blank" rel="noopener" title="Switching, Routing and Wireless Essentials">SRWE ↗</a> · <a href="https://www.credly.com/badges/f735c332-816d-44d5-8a19-a19731dbf990" target="_blank" rel="noopener" title="Enterprise Networking, Security and Automation">ENSA ↗</a></div></div>
       <div class="card cert tilt"><div class="when">Coursework · 2023</div><h3>Networking Fundamentals</h3><p>Udemy</p></div>
       <div class="card cert tilt"><div class="when">Safety</div><h3>NEBOSH and IOSH</h3><p>Workplace health and safety, for safe work on site, in comms rooms and in data centres</p></div>
