@@ -3,7 +3,9 @@
     python fetch_github.py
 
 Writes labs.js next to this file. index.html loads it and builds the lab list,
-the month chart and the skill counts from it, so new repos show up after a re-run.
+the month chart, the skill counts and the three track cards (CCNA, CCNP, Automation) from it,
+so new repos show up after a re-run. On the live site index.html reads GitHub directly and
+uses labs.js only as the fallback.
 """
 import json
 import re
@@ -16,6 +18,7 @@ SKIP = {USER.lower(), f"{USER}.github.io".lower(), "ccna-labs", "ccnp-encor-enar
 # First match wins. Each repo gets one topic for the filter chips.
 # Patterns match whole words of the repo name (words are split by "-").
 TOPICS = [
+    ("Automation", r"python|netmiko|ansible|automation"),
     ("Redistribution", r"redistribution"),
     ("IPv6", r"ipv6|ospfv3|ripng|slaac"),
     ("VPN & voice", r"ipsec|vpn|voip|cme|voice"),
@@ -62,6 +65,17 @@ def short(desc, limit=170):
     return cut + "…"
 
 
+# Each lab repo carries exactly one track topic, set when it was published (see GitHub\publish_labs.py).
+TRACKS = [("ccna", "CCNA"), ("ccnp", "CCNP"), ("network-automation", "Automation")]
+
+
+def track_of(topics):
+    for topic, label in TRACKS:
+        if topic in (topics or []):
+            return label
+    return ""
+
+
 def topic_of(name):
     low = name.lower()
     for label, pat in TOPICS:
@@ -84,6 +98,7 @@ def main():
             "n": r["name"],
             "t": title_of(r["name"]),
             "k": topic_of(r["name"]),
+            "tr": track_of(r.get("topics")),
             "s": short(r["description"]),
         }
         for r in repos if r["name"].lower() not in SKIP and not r["fork"]
