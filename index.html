@@ -278,6 +278,8 @@ footer .logo{width:30px;height:30px}
   .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 32%}}}
 .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#typed::after{opacity:1}}
+/* room for a two-line month label, so all bars start on one line */
+.col .m{min-height:3.3em}
 </style>
 </head>
 <body>
