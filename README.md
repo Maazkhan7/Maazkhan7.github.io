@@ -33,6 +33,7 @@ video files in this repo would soon pass GitHub's size limits.
 | `index.html` | The whole website (HTML, CSS and JavaScript in one file) |
 | `labs.js` | Saved lab list, made by `fetch_github.py` |
 | `videos.js` | List of videos shown on the site |
+| `Maaz_Khan_Network_Engineer_CV.pdf` | CV behind the "Download CV" buttons. Built by `job-search\build_cv.py` + `export_pdf.ps1`; copy the new PDF here after changing the CV |
 | `videos/` | Video files kept in the repo, with their thumbnails |
 | `photo.jpg` | Profile photo |
 | `logo.svg`, `logo.png` | Logo: an M drawn as network nodes and links |
