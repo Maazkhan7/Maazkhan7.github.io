@@ -58,7 +58,7 @@ def short(desc, limit=170):
     d = re.sub(r"\*\*|`", "", desc).strip()
     if len(d) <= limit:
         return d
-    cut = d[:limit].rsplit(" ", 1)[0].rstrip(" ,;:—-")
+    cut = d[:limit].rsplit(" ", 1)[0].rstrip(" ,;:|—-")
     return cut + "…"
 
 
