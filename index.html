@@ -448,7 +448,7 @@ footer .logo{width:30px;height:30px}
     </div>
     <div class="card chartcard rv">
       <h3>The lab pace doubled in November</h3>
-      <p class="sub">GitHub write-ups per month</p>
+      <p class="sub">Labs with a GitHub write-up, by the month I built them</p>
       <div class="chart" id="chart"></div>
     </div>
     <div class="tools" id="explorer">
@@ -601,11 +601,14 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
   </div>
 </footer>
 
+<script src="dates.js"></script>
 <script src="labs.js"></script>
 <script src="videos.js"></script>
 <script>
 {
-  let L = Array.isArray(window.LABS) ? window.LABS : [];
+  const DATES = window.LAB_DATES || {};
+  const newest = (a, b) => a.d === b.d ? (a.n < b.n ? 1 : -1) : (a.d < b.d ? 1 : -1);
+  let L = (Array.isArray(window.LABS) ? window.LABS : []).map(l => ({ ...l, d: DATES[l.n] || l.d })).sort(newest);
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -730,7 +733,7 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
     const c = d.slice(0, 170);
     return c.slice(0, c.lastIndexOf(' ')).replace(/[ ,;:|\u2014-]+$/, '') + '\u2026';
   };
-  const SKIP = new Set(['maazkhan7', 'maazkhan7.github.io']);
+  const SKIP = new Set(['maazkhan7', 'maazkhan7.github.io', 'ccna-labs', 'ccnp-encor-enarsi-labs']);
   (async () => {
     if (!/^https?:$/.test(location.protocol)) return;
     try {
@@ -743,8 +746,8 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
         if (batch.length < 100) break;
       }
       const fresh = repos.filter(r => !r.fork && !SKIP.has(r.name.toLowerCase()))
-        .map(r => ({ d: r.created_at.slice(0, 10), n: r.name, t: titleOf(r.name), k: topicOf(r.name), s: short(r.description) }))
-        .sort((a, b) => a.d === b.d ? (a.n < b.n ? 1 : -1) : (a.d < b.d ? 1 : -1));
+        .map(r => ({ d: DATES[r.name] || r.created_at.slice(0, 10), n: r.name, t: titleOf(r.name), k: topicOf(r.name), s: short(r.description) }))
+        .sort(newest);
       if (fresh.length) { L = fresh; build(); chips(); render(); }
     } catch (err) { /* keep labs.js */ }
   })();
