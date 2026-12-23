@@ -26,6 +26,14 @@ Open `videos.js` and add one line at the top of the list (newest first). For a Y
 big player; older ones show as cards under it. YouTube is best for daily videos: keeping many
 video files in this repo would soon pass GitHub's size limits.
 
+## How the LinkedIn posts are updated
+
+LinkedIn does not let other sites read posts, so they come from the LinkedIn data export
+(Settings > Data privacy > Get a copy of your data). Download it, then run
+`python linkedin_posts.py`: it reads only `Rich_Media.csv` from the newest export zip in
+Downloads and writes `posts.js`. The export has no links to single posts, so the section
+links to the LinkedIn activity page.
+
 ## Files
 
 | File | What it is |
@@ -33,6 +41,7 @@ video files in this repo would soon pass GitHub's size limits.
 | `index.html` | The whole website (HTML, CSS and JavaScript in one file) |
 | `labs.js` | Saved lab list, made by `fetch_github.py` |
 | `videos.js` | List of videos shown on the site |
+| `posts.js` | LinkedIn posts shown on the site, made by `linkedin_posts.py` |
 | `Maaz_Khan_Network_Engineer_CV.pdf` | CV behind the "Download CV" buttons. Built by `job-search\build_cv.py` + `export_pdf.ps1`; copy the new PDF here after changing the CV |
 | `videos/` | Video files kept in the repo, with their thumbnails |
 | `photo.jpg` | Profile photo |
