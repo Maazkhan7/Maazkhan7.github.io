@@ -164,5 +164,8 @@ window.LAB_DATES = {
 "MPLS-LDP-Label-Switching-over-OSPF": "2026-12-15",
 "GRE-Tunnel-Connecting-Two-Branches-over-an-ISP": "2026-12-17",
 "GRE-over-IPsec-VPN-with-OSPF-and-Tunnel-Protection": "2026-12-19",
-"Site-to-Site-IPsec-VPN-IKEv1-AES-256-Crypto-Map": "2026-12-19"
+"Site-to-Site-IPsec-VPN-IKEv1-AES-256-Crypto-Map": "2026-12-19",
+"Python-Netmiko-Automation-VRRP-Failover-Test-EVE-NG": "2026-12-13",
+"Python-Netmiko-Automation-GRE-Tunnel-with-OSPF-EVE-NG": "2026-12-17",
+"Network-Automation-VLANs-with-Netmiko-and-Ansible": "2026-12-18"
 };
