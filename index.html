@@ -37,6 +37,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .eye::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
 h2{font-size:clamp(30px,3.8vw,46px);font-weight:700;letter-spacing:-.01em}
 [hidden]{display:none!important}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 6px}
+@media(max-width:860px){.tracks{grid-template-columns:1fr}}
+.card.trk{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.trk .tpick{appearance:none;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:22px 22px 10px;flex:1;width:100%;border-radius:20px 20px 0 0}
+.trk .tpick:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
+.trk .tn{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.trk .tn b{font:800 40px/1 Sora,Inter,sans-serif;flex:none}
+.trk .tn span{font:600 18px/1.25 Sora,Inter,sans-serif}
+.trk .td{display:block;color:var(--mute);font-size:14.5px}
+.trk .tlink{padding:0 22px 20px;color:var(--cyan);font-weight:600;font-size:14.5px;text-decoration:none}
+.trk .tlink:hover{text-decoration:underline}
+.trk.on{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan),0 12px 40px rgba(34,211,238,.12)}
 .head{max-width:740px;margin-bottom:40px}
 .head p{color:var(--mute);font-size:17.5px;margin-top:14px}
 .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:20px;padding:24px;transition:border-color .25s,box-shadow .25s,transform .25s}
@@ -377,7 +389,7 @@ footer .logo{width:30px;height:30px}
 <section class="band" style="padding-top:0" aria-label="Key figures">
   <div class="wrap stats rv">
     <div class="card stat tilt"><b class="grad count" data-to="200" data-suffix="+">200+</b><span>hands-on labs built, each posted on LinkedIn</span></div>
-    <div class="card stat tilt"><b class="grad count" data-to="111" id="ghcount">111</b><span>full lab write-ups on GitHub</span></div>
+    <div class="card stat tilt"><b class="grad count" data-to="168" id="ghcount">168</b><span>full lab write-ups on GitHub</span></div>
     <div class="card stat tilt"><b class="grad count" data-to="99.9" data-dec="1" data-suffix="%">99.9%</b><span>network uptime in a 24/7 NOC</span></div>
     <div class="card stat tilt"><b class="grad count" data-to="9500" data-suffix="+">9,500+</b><span>LinkedIn followers</span></div>
   </div>
@@ -480,13 +492,14 @@ footer .logo{width:30px;height:30px}
     <div class="head rv">
       <div class="eye">Lab explorer</div>
       <h2>Every lab, <span class="grad">documented and open</span></h2>
-      <p>Each GitHub write-up has the topology, IP table, full CLI configs and verification output. Search, filter and open any of them.</p>
+      <p>Three tracks, the same as on GitHub: CCNA, CCNP ENCOR and ENARSI, and network automation. Each write-up has the topology, IP table, full CLI configs and verification output. Search, filter and open any of them.</p>
     </div>
     <div class="card chartcard rv">
       <h3>The lab pace doubled in November</h3>
       <p class="sub">Labs with a GitHub write-up, by the month I built them</p>
       <div class="chart" id="chart"></div>
     </div>
+    <div class="tracks rv" id="tracks" aria-label="Lab tracks"></div>
     <div class="tools" id="explorer">
       <form class="search" role="search" id="sform">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -702,6 +715,14 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
   ];
   const SKmap = Object.fromEntries(SK.map(s => [s[0], s]));
 
+  /* the three tracks on GitHub: every lab repo has one track topic, and each track has its own index repo */
+  const TRACKS = [
+    ['CCNA', 'CCNA labs', 'Routing, switching, NAT, security and enterprise designs, built on the way to the CCNA.', 'CCNA-Labs'],
+    ['CCNP', 'CCNP ENCOR and ENARSI labs', 'OSPF, EIGRP, BGP, switching, VPN and security at CCNP Enterprise level.', 'CCNP-ENCOR-ENARSI-Labs'],
+    ['Automation', 'Network automation labs', 'Configuring and testing Cisco devices with Python, Netmiko and Ansible.', 'Network-Automation-Labs']
+  ];
+  const trackOf = topics => (topics || []).includes('ccna') ? 'CCNA' : (topics || []).includes('ccnp') ? 'CCNP' : (topics || []).includes('network-automation') ? 'Automation' : '';
+
   /* the parts of the page built from the lab list; rebuilt when fresh data arrives from GitHub */
   let tcount = {}, order = ['All'];
   const build = () => {
@@ -726,18 +747,31 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
     const smax = Math.max(1, ...counts.map(c => c[2]));
     $('#sklist').innerHTML = counts.map(([id, label, n], i) =>
       `<button type="button" class="sk" data-s="${id}"><b>${esc(label)}</b><span class="n">${n}</span><span class="track"><i style="width:${(n / smax * 100).toFixed(1)}%;animation-delay:${i * 60}ms"></i></span></button>`).join('');
-    /* topic chips */
-    tcount = {};
-    L.forEach(l => tcount[l.k] = (tcount[l.k] || 0) + 1);
-    order = ['All', ...Object.keys(tcount).sort((a, b) => tcount[b] - tcount[a] || a.localeCompare(b))];
+    /* track cards */
+    const tn = {}; L.forEach(l => { if (l.tr) tn[l.tr] = (tn[l.tr] || 0) + 1; });
+    $('#tracks').hidden = !Object.keys(tn).length;
+    $('#tracks').innerHTML = TRACKS.filter(([id]) => tn[id]).map(([id, name, about, repo]) =>
+      `<div class="card trk" data-tr="${id}"><button type="button" class="tpick" data-tr="${id}" aria-pressed="false"><span class="tn"><b class="grad">${tn[id]}</b><span>${esc(name)}</span></span><span class="td">${esc(about)}</span></button><a class="tlink" href="${GH}${repo}" target="_blank" rel="noopener">Full list on GitHub ↗</a></div>`).join('');
   };
-  build();
 
   /* lab explorer */
-  let topic = 'All', q = '', rx = null, all = false;
+  let topic = 'All', q = '', rx = null, all = false, track = 'All';
+  const inTrack = l => track === 'All' || l.tr === track;
+  /* topic chips count only the labs of the chosen track */
+  const counts = () => {
+    tcount = {};
+    L.filter(inTrack).forEach(l => tcount[l.k] = (tcount[l.k] || 0) + 1);
+    order = ['All', ...Object.keys(tcount).sort((a, b) => tcount[b] - tcount[a] || a.localeCompare(b))];
+    if (topic !== 'All' && !tcount[topic]) topic = 'All';
+  };
+  const marks = () => document.querySelectorAll('#tracks .trk').forEach(c => {
+    const on = c.dataset.tr === track; c.classList.toggle('on', on); c.querySelector('.tpick').setAttribute('aria-pressed', on);
+  });
+  build();
   const input = $('#q');
   const PAGE = 6;
   const match = l => {
+    if (!inTrack(l)) return false;
     if (topic !== 'All' && l.k !== topic) return false;
     if (rx) return rx.test(l.n.toLowerCase());
     if (!q) return true;
@@ -745,12 +779,14 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
     return q.toLowerCase().split(',').map(s => s.trim()).filter(Boolean).some(s => hay.includes(s));
   };
   const chips = () => {
+    counts();
     $('#chips').innerHTML = order.map(t =>
-      `<button type="button" class="chip" aria-pressed="${t === topic && !(rx && t === 'All')}" data-t="${esc(t)}">${esc(t)}<span>${t === 'All' ? L.length : tcount[t]}</span></button>`).join('');
+      `<button type="button" class="chip" aria-pressed="${t === topic && !(rx && t === 'All')}" data-t="${esc(t)}">${esc(t)}<span>${t === 'All' ? L.filter(inTrack).length : tcount[t]}</span></button>`).join('');
+    marks();
   };
   const render = () => {
     const rows = L.filter(match);
-    const filtered = topic !== 'All' || q || rx;
+    const filtered = topic !== 'All' || q || rx || track !== 'All';
     const show = all || filtered ? rows : rows.slice(0, PAGE);
     $('#list').innerHTML = show.map(l =>
       `<li><a class="card lab" href="${GH}${encodeURIComponent(l.n)}" target="_blank" rel="noopener"><span class="row"><span class="tag">${esc(l.k)}</span><time datetime="${esc(l.d)}">${esc(fmt(l.d))}</time></span><h3>${esc(l.t)}</h3>${l.s ? `<p>${esc(l.s)}</p>` : ''}<span class="go">View on GitHub ↗</span></a></li>`).join('')
@@ -764,7 +800,7 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
   addEventListener('claude:export', e => e.detail.setRows('#list', L.filter(match).map(l => ({ Date: l.d, Lab: l.t, Topic: l.k, Summary: l.s, Link: GH + l.n }))));
   const pick = id => {
     const s = SKmap[id]; if (!s) return;
-    topic = 'All'; rx = s[2]; q = ''; all = false; input.value = s[1];
+    topic = 'All'; track = 'All'; rx = s[2]; q = ''; all = false; input.value = s[1];
     chips(); render();
     $('#explorer').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
@@ -775,7 +811,14 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
   });
   input.addEventListener('input', () => { q = input.value.trim(); if (rx) { rx = null; chips(); } render(); });
   $('#sform').addEventListener('submit', e => e.preventDefault());
-  $('#clear').addEventListener('click', () => { input.value = ''; q = ''; rx = null; topic = 'All'; chips(); render(); input.focus(); });
+  $('#clear').addEventListener('click', () => { input.value = ''; q = ''; rx = null; topic = 'All'; track = 'All'; chips(); render(); input.focus(); });
+  /* a track card filters the explorer to that track; tapping it again shows every track */
+  $('#tracks').addEventListener('click', e => {
+    const b = e.target.closest('.tpick'); if (!b) return;
+    track = track === b.dataset.tr ? 'All' : b.dataset.tr;
+    rx = null; if (input.classList.contains('on')) { input.value = ''; q = ''; }
+    all = false; chips(); render();
+  });
   $('#more').addEventListener('click', () => { all = !all; render(); if (!all) $('#explorer').scrollIntoView({ block: 'start' }); });
   $('#sklist').addEventListener('click', e => { const b = e.target.closest('.sk'); if (b) pick(b.dataset.s); });
   chips(); render();
@@ -783,7 +826,7 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
   /* On the live website, read the repo list straight from GitHub, so a new repo shows up
      without editing this page. labs.js stays as the fallback (and is used where fetch is blocked). */
   const TOPICS = [
-    ['Redistribution', 'redistribution'], ['IPv6', 'ipv6|ospfv3|ripng|slaac'], ['VPN & voice', 'ipsec|vpn|voip|cme|voice'],
+    ['Automation', 'python|netmiko|ansible|automation'], ['Redistribution', 'redistribution'], ['IPv6', 'ipv6|ospfv3|ripng|slaac'], ['VPN & voice', 'ipsec|vpn|voip|cme|voice'],
     ['Redundancy', 'hsrp|vrrp|redundancy'], ['Enterprise builds', 'enterprise|campus'], ['BGP', 'bgp|ebgp|ibgp'],
     ['OSPF', 'ospf'], ['EIGRP', 'eigrp'], ['RIP', 'rip|v2|ripv2'], ['Security', 'acl|port|snooping|ssh|telnet|hopping|firewall'],
     ['NAT', 'nat|pat'], ['Switching', 'vlan|stp|tp|pvst|etherchannel|vtp|802\\.1q|svi|svis|stick|arp|mac']
@@ -815,7 +858,7 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
         if (batch.length < 100) break;
       }
       const fresh = repos.filter(r => !r.fork && !SKIP.has(r.name.toLowerCase()))
-        .map(r => ({ d: DATES[r.name] || r.created_at.slice(0, 10), n: r.name, t: titleOf(r.name), k: topicOf(r.name), s: short(r.description) }))
+        .map(r => ({ d: DATES[r.name] || r.created_at.slice(0, 10), n: r.name, t: titleOf(r.name), k: topicOf(r.name), tr: trackOf(r.topics), s: short(r.description) }))
         .sort(newest);
       if (fresh.length) { L = fresh; build(); chips(); render(); }
     } catch (err) { /* keep labs.js */ }
