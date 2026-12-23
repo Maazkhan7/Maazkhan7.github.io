@@ -790,7 +790,7 @@ PC  ping R1 loopback: <span class="s">3/3 replies</span></pre>
     const c = d.slice(0, 170);
     return c.slice(0, c.lastIndexOf(' ')).replace(/[ ,;:|\u2014-]+$/, '') + '\u2026';
   };
-  const SKIP = new Set(['maazkhan7', 'maazkhan7.github.io', 'ccna-labs', 'ccnp-encor-enarsi-labs']);
+  const SKIP = new Set(['maazkhan7', 'maazkhan7.github.io', 'ccna-labs', 'ccnp-encor-enarsi-labs', 'network-automation-labs']);
   (async () => {
     if (!/^https?:$/.test(location.protocol)) return;
     try {
