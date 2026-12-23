@@ -22,6 +22,10 @@ GH = Path(os.environ["LOCALAPPDATA"]) / "Programs" / "gh-portable" / "bin" / "gh
 HERE = Path(__file__).parent
 FILES = ["index.html", "dates.js", "labs.js", "videos.js", "posts.js", "linkedin_posts.py","Maaz_Khan_Network_Engineer_CV.pdf", "photo.jpg", "logo.svg", "logo.png", "README.md", "fetch_github.py", "deploy.py"]
 FILES += sorted(p.relative_to(HERE).as_posix() for p in (HERE / "videos").glob("*") if p.is_file())
+FILES += ["fetch_youtube.py"]
+# Uploaded only when missing: after that the GitHub Action (.github/workflows/youtube.yml) keeps
+# youtube.js up to date, and a local copy would overwrite newer videos.
+CREATE_ONLY = ["youtube.js"]
 TOKEN = subprocess.run([str(GH), "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
 
 
@@ -56,10 +60,13 @@ def main():
         print("Created repo", data["html_url"])
         time.sleep(2)
 
-    for name in FILES:
+    for name in FILES + CREATE_ONLY:
         data = (HERE / name).read_bytes()
         status, cur = api("GET", f"/repos/{OWNER}/{REPO}/contents/{name}")
         sha = cur.get("sha") if status == 200 else None
+        if sha and name in CREATE_ONLY:
+            print("kept     ", name, "(the GitHub Action updates it)")
+            continue
         if sha == blob_sha(data):
             print("unchanged", name)
             continue
