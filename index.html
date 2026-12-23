@@ -309,7 +309,7 @@ footer .logo{width:30px;height:30px}
 <section class="band" style="padding-block:0">
   <div class="wrap hero">
     <div>
-      <div class="pill"><i></i>Available for work · Gulf countries and Pakistan · ready to relocate</div>
+      <div class="pill"><i></i><span>Available for work · <span id="where">Gulf countries and Pakistan</span> · ready to relocate</span></div>
       <h1>Hi, I'm <span class="grad">Maaz Khan</span></h1>
       <p class="typed-line">I'm a <span id="typed">Network Engineer</span></p>
       <p class="lead">I keep enterprise networks running, and I learn by building them: routing, switching, security and 24/7 monitoring, practised in real operations and in a new Cisco lab almost every day.</p>
@@ -570,7 +570,7 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
       <h2>Have a network role in mind? <span class="grad">Let's talk.</span></h2>
       <p>Looking for Network Engineer and NOC Engineer roles. Everything a recruiter needs, at a glance:</p>
       <ul class="facts" aria-label="At a glance">
-        <li class="wide"><small>Open to</small><span>Gulf countries (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman) and Pakistan · willing to relocate</span></li>
+        <li class="wide"><small>Open to</small><span id="opento">Gulf countries (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman) and Pakistan · willing to relocate</span></li>
         <li><small>Roles</small><span>Network Engineer, NOC Engineer</span></li>
         <li><small>Based in</small><span>Lower Dir, Khyber Pakhtunkhwa, Pakistan</span></li>
         <li><small>Certified</small><span>CCNA 200-301, June 2026</span></li>
@@ -769,6 +769,26 @@ r2.<span class="f">send_config_set</span>([<span class="s">"interface Ethernet0/
   });
 
   /* copy */
+  /* "Open to" follows the visitor's country, read from the device's time zone (no outside
+     service, no permission prompt). Pakistan sees Pakistan, a Gulf country sees itself,
+     everyone else sees the full list that is already in the HTML. */
+  const PLACES = {
+    'Asia/Karachi': ['Pakistan', 'Pakistan'],
+    'Asia/Riyadh': ['Saudi Arabia', 'Saudi Arabia'],
+    'Asia/Dubai': ['the UAE', 'UAE'],
+    'Asia/Qatar': ['Qatar', 'Qatar'],
+    'Asia/Kuwait': ['Kuwait', 'Kuwait'],
+    'Asia/Bahrain': ['Bahrain', 'Bahrain'],
+    'Asia/Muscat': ['Oman', 'Oman']
+  };
+  try {
+    const place = PLACES[Intl.DateTimeFormat().resolvedOptions().timeZone];
+    if (place) {
+      $('#where').textContent = place[1];
+      $('#opento').textContent = `Roles in ${place[0]} · willing to relocate`;
+    }
+  } catch (err) { /* keep the full list */ }
+
   /* line numbers for the code sample (CSS counters, so Copy still gets clean code) */
   const code = $('#code');
   code.innerHTML = code.innerHTML.split('\n').map(l => `<span class="ln">${l}</span>`).join('\n');
