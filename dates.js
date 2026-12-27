@@ -115,6 +115,7 @@ window.LAB_DATES = {
 "OSPF-NSSA-Not-So-Stubby-Area": "2026-10-21",
 "EIGRP-Authentication-Plain-vs-MD5-the-Key-Chain-Pitfall": "2026-10-26",
 "EIGRP-Manual-Route-Summarization": "2026-10-26",
+"EIGRP-Stub-Routing": "2026-10-30",
 "EBGP-External-BGP-Lab-Two-Autonomous-Systems-Peering": "2026-11-01",
 "IBGP-Internal-BGP-Lab-Two-Routers-Peering-Inside-AS-100": "2026-11-01",
 "IBGP-OSPF-Administrative-Distance-Battle-BGP-RIB-Failure-Lab": "2026-11-02",
