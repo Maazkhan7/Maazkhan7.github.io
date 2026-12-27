@@ -1,5 +1,15 @@
 // Real day each lab was built (from the original screenshots). A lab that is not listed uses its GitHub creation date.
 window.LAB_DATES = {
+"Router-on-a-Stick-12-VLANs-Three-Switches-with-DHCP-Relay": "2026-01-12",
+"RIPv2-EIGRP-Redistribution-with-12-VLANs": "2026-01-14",
+"OSPF-EIGRP-Redistribution-on-a-Four-Router-Ring": "2026-01-14",
+"Multi-Area-OSPF-and-RIPv2-Three-Branches-with-WiFi": "2026-01-16",
+"Redundant-Three-Site-Network-Multi-Area-OSPF-and-EIGRP-36-VLANs": "2026-01-18",
+"Two-Site-OSPF-Network-with-Multilayer-Switches-and-Eight-VLANs": "2026-01-18",
+"DHCP-Snooping-Blocking-a-Rogue-DHCP-Server": "2026-01-21",
+"Port-Security-with-a-Fixed-MAC-Address-and-Shutdown": "2026-01-21",
+"OSPF-EIGRP-Three-Branches-with-a-Web-Server-ACL": "2026-01-22",
+"Multi-Area-OSPF-Two-Branches-with-WLC-and-DHCP-Servers": "2026-01-28",
 "EIGRP-Hub-and-Spoke-18-VLAN-Enterprise-Network": "2026-02-03",
 "Static-NAT-to-PAT-Overload-Before-and-After-Debug": "2026-02-04",
 "Two-Site-OSPF-Network-with-SSH-Telnet-and-TFTP-Backup": "2026-02-04",
