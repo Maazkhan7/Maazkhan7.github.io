@@ -167,5 +167,6 @@ window.LAB_DATES = {
 "Site-to-Site-IPsec-VPN-IKEv1-AES-256-Crypto-Map": "2026-12-19",
 "Python-Netmiko-Automation-VRRP-Failover-Test-EVE-NG": "2026-12-13",
 "Python-Netmiko-Automation-GRE-Tunnel-with-OSPF-EVE-NG": "2026-12-17",
-"Network-Automation-VLANs-with-Netmiko-and-Ansible": "2026-12-18"
+"Network-Automation-VLANs-with-Netmiko-and-Ansible": "2026-12-18",
+"Multi-Site-Enterprise-GRE-over-IPsec-BGP-OSPF-RIP-EIGRP-HSRP-VRRP": "2026-12-25"
 };
