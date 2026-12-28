@@ -179,5 +179,6 @@ window.LAB_DATES = {
 "Python-Netmiko-Automation-VRRP-Failover-Test-EVE-NG": "2026-12-13",
 "Python-Netmiko-Automation-GRE-Tunnel-with-OSPF-EVE-NG": "2026-12-17",
 "Network-Automation-VLANs-with-Netmiko-and-Ansible": "2026-12-18",
-"Multi-Site-Enterprise-GRE-over-IPsec-BGP-OSPF-RIP-EIGRP-HSRP-VRRP": "2026-12-25"
+"Multi-Site-Enterprise-GRE-over-IPsec-BGP-OSPF-RIP-EIGRP-HSRP-VRRP": "2026-12-25",
+"Two-Branch-Enterprise-GRE-Tunnel-eBGP-OSPF-EIGRP-HSRP-Server-Room": "2026-12-28"
 };
